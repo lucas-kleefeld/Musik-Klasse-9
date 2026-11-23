@@ -245,6 +245,21 @@ def blume(x, y, s=1.0):
     return _g(x, y, s, i + '<circle class="s2 f-gelb" cx="0" cy="0" r="14"/>')
 
 
+def kopfhoerer(x, y, s=1.0, farbe="f-rosa-tief"):
+    i = ('<path class="s" fill="none" stroke-width="7" d="M-52 10 C -56 -70, 56 -70, 52 10"/>'
+         f'<rect class="s {farbe}" x="-66" y="-6" width="26" height="50" rx="12"/><rect class="s {farbe}" x="40" y="-6" width="26" height="50" rx="12"/>'
+         '<rect class="s2 f-papier" x="-48" y="2" width="10" height="34" rx="5"/><rect class="s2 f-papier" x="38" y="2" width="10" height="34" rx="5"/>')
+    return _g(x, y, s, i)
+
+
+def wiedergabe(breite=60):
+    """Streaming-App auf dem Smartphone-Bildschirm"""
+    return ('<rect class="s2 f-gelb" x="-24" y="-50" width="48" height="44" rx="4"/>'
+            '<path class="d" d="M-6 -38 V -18 L 10 -28 Z"/>'
+            '<line class="s2" x1="-24" y1="6" x2="24" y2="6"/><line class="s2 k-rosa" stroke-width="3" x1="-24" y1="6" x2="2" y2="6"/>'
+            + "".join(f'<rect class="s2 f-weiss" x="-24" y="{16 + k * 11}" width="48" height="7" rx="3"/>' for k in range(3)))
+
+
 # ---------------------------------------------------------------- Logo, Symbole, Köpfe
 LOGO = deko("0 0 40 40", '<circle class="s2 f-gelb" cx="20" cy="20" r="17"/>'
             '<path class="d" d="M12 30 L 22 9 L 25 10 L 15 31 Z"/><circle class="s2 f-rosa-tief" cx="13" cy="29" r="6"/>')
@@ -256,6 +271,7 @@ SYMBOLE = {
     "1980": lambda: cd(32, 32, 0.56),
     "1990": lambda: pedal(32, 32, 0.5, "f-rosa"),
     "2000": lambda: mp3player(32, 28, 0.34),
+    "2010": lambda: kopfhoerer(32, 34, 0.42),
 }
 
 
@@ -276,6 +292,8 @@ def kopf(jahrzehnt):
                 + gitarre(470, 220, 0.85, "f-blau", 18) + cd(590, 90, 0.7),
         "2000": laptop(160, 140, 1.0, wellenform(-70, -14, 140, 22, "k-gruen", 50, 5)) + mp3player(360, 110, 0.95)
                 + smartphone(520, 130, 1.05, ''.join(f'<rect class="s2 f-gelb" x="-22" y="{-48 + k * 24}" width="44" height="16" rx="3"/>' for k in range(4))),
+        "2010": smartphone(150, 130, 1.1, wiedergabe()) + kopfhoerer(150, 70, 1.15) + single(350, 125, 1.25, "f-rosa")
+                + pedal(510, 150, 1.05, "f-blau-weich") + note8(440, 50, 1.0) + funkeln(600, 60) + funkeln(260, 30),
     }[jahrzehnt]
     return deko("0 0 640 260", k)
 
@@ -288,13 +306,13 @@ def hero_bild():
 
 # ---------------------------------------------------------------- Schaubilder
 def zeitstrahl():
-    """Stammbaum der Rockmusik 1950 bis 2010"""
+    """Stammbaum der Rockmusik 1950 bis 2020"""
     x0, x1 = 70, 930
-    def xj(j): return x0 + (j - 1950) / 60 * (x1 - x0)
+    def xj(j): return x0 + (j - 1950) / 70 * (x1 - x0)
     i = f'<line class="s" x1="{x0}" y1="40" x2="{x1}" y2="40"/>'
-    for j in range(1950, 2011, 10):
+    for j in range(1950, 2021, 10):
         i += f'<line class="s2" x1="{xj(j):.0f}" y1="32" x2="{xj(j):.0f}" y2="48"/>' + text(xj(j), 26, f"{j}", "hk")
-        if j < 2010:
+        if j < 2020:
             i += f'<line class="s2 gestrichelt" stroke="var(--linie)" x1="{xj(j):.0f}" y1="50" x2="{xj(j):.0f}" y2="470"/>'
     stile = [
         # Name, von, bis, Zeile, Farbe
@@ -303,19 +321,21 @@ def zeitstrahl():
         ("Folk-Rock", 1965, 1972, 2, "f-gruen-weich"),
         ("Psychedelic Rock", 1966, 1972, 0, "f-blau"),
         ("Hard Rock", 1968, 1990, 3, "f-sand"),
-        ("Heavy Metal", 1970, 2010, 4, "f-blau-tief"),
+        ("Heavy Metal", 1970, 2020, 4, "f-blau-tief"),
         ("Progressive Rock", 1969, 1978, 1, "f-gruen"),
         ("Glam Rock", 1971, 1976, 2, "f-rosa-tief"),
         ("Punk", 1975, 1980, 5, "f-rosa"),
         ("New Wave", 1978, 1986, 6, "f-gelb"),
         ("Neue Deutsche Welle", 1979, 1984, 7, "f-gelb-weich"),
         ("Hair Metal", 1982, 1991, 2, "f-rosa-tief"),
-        ("Alternative und Indie", 1985, 2010, 0, "f-gruen-weich"),
+        ("Alternative und Indie", 1985, 2020, 0, "f-gruen-weich"),
         ("Grunge", 1989, 1996, 5, "f-sand"),
         ("Britpop", 1993, 1998, 6, "f-blau"),
         ("Nu Metal", 1996, 2004, 3, "f-blau"),
         ("Pop-Punk", 1994, 2008, 7, "f-rosa"),
         ("Garage-Revival", 2001, 2008, 1, "f-gelb"),
+        ("Stadion-Pop-Rock", 2009, 2020, 1, "f-rosa"),
+        ("Retro-Rock", 2011, 2020, 2, "f-sand"),
     ]
     zeilen_ende = []
     for name, a, b, z, f in sorted(stile, key=lambda t: t[1]):
@@ -332,7 +352,7 @@ def zeitstrahl():
     hoehe = 64 + len(zeilen_ende) * 46 + 10
     i = i.replace('y2="470"', f'y2="{hoehe - 10}"')
     return svg(f"0 0 960 {hoehe}", i, "Zeitstrahl der Rockmusik",
-               "Die wichtigsten Stilrichtungen der Rockmusik von 1950 bis 2010 als Balken auf einem Zeitstrahl: Rock ’n’ Roll in den 1950ern, Beat, Folk-Rock und Psychedelic Rock in den 1960ern, Hard Rock, Heavy Metal, Progressive Rock, Glam Rock und Punk in den 1970ern, New Wave, Neue Deutsche Welle und Hair Metal in den 1980ern, Grunge, Britpop, Nu Metal und Pop-Punk in den 1990ern, Garage-Revival in den 2000ern.",
+               "Die wichtigsten Stilrichtungen der Rockmusik von 1950 bis 2020 als Balken auf einem Zeitstrahl: Rock ’n’ Roll in den 1950ern, Beat, Folk-Rock und Psychedelic Rock in den 1960ern, Hard Rock, Heavy Metal, Progressive Rock, Glam Rock und Punk in den 1970ern, New Wave, Neue Deutsche Welle und Hair Metal in den 1980ern, Grunge, Britpop, Nu Metal und Pop-Punk in den 1990ern, Garage-Revival in den 2000ern, Pop-Rock, Stadionrock und Retro-Rock in den 2010ern.",
                "ill zeitstrahl")
 
 

@@ -119,14 +119,14 @@ seite("index.html", THEMA, f"""
     <div>
       <p class="unterzeile">Musik · Klasse 9</p>
       <h1>Rock&shy;geschichte</h1>
-      <p class="einleitung">Vom Rock ’n’ Roll der 1950er bis zum Indie-Rock der 2000er: Wie hat sich die Rockmusik entwickelt? Was ist typisch für jedes Jahrzehnt, wer hat sie geprägt, und welche Erfindungen haben sie verändert?</p>
+      <p class="einleitung">Vom Rock ’n’ Roll der 1950er bis zum Streaming-Zeitalter der 2010er: Wie hat sich die Rockmusik entwickelt? Was ist typisch für jedes Jahrzehnt, wer hat sie geprägt, und welche Erfindungen haben sie verändert?</p>
     </div>
     {Z.hero_bild()}
   </div>
 </section>
 <div class="huelle">
   <section class="bereich" aria-labelledby="lerntexte">
-    <h2 id="lerntexte">Sechs Jahrzehnte Rock</h2>
+    <h2 id="lerntexte">Sieben Jahrzehnte Rock</h2>
     <p class="hinweis">Jeder Lerntext stellt ein Jahrzehnt vor: die wichtigsten Stilrichtungen und ihre Merkmale, bekannte Musiker*innen und Bands, technische Entwicklungen und Hörtipps. Zu jedem Jahrzehnt kannst du dir einen typischen Schlagzeug-Rhythmus anhören.</p>
     <ul class="kap-liste">{''.join(karten)}</ul>
   </section>
@@ -135,5 +135,5 @@ seite("index.html", THEMA, f"""
     {Z.figur("zeitstrahl")}
   </section>
 </div>
-""", beschreibung="Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2000ern: Merkmale, Vertreter*innen und technische Entwicklungen.")
+""", beschreibung="Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2010ern: Merkmale, Vertreter*innen und technische Entwicklungen.")
 print("fertig:", len(FREI), "Lerntexte freigeschaltet")

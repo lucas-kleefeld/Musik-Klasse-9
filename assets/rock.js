@@ -50,6 +50,15 @@
     },
     "Hi-Hat": function (t, z, v) { geraeusch(t, "highpass", 7500, 0.28 * v, 0.05, z); },
     "Hi-Hat offen": function (t, z, v) { geraeusch(t, "highpass", 7000, 0.3 * v, 0.28, z); },
+    "Klatschen": function (t, z, v) {
+      [0, 0.011, 0.022].forEach(function (d, i) { geraeusch(t + d, "bandpass", 1300, 0.7 * v, i === 2 ? 0.14 : 0.01, z); });
+    },
+    "Tom": function (t, z, v) {
+      var o = ctx.createOscillator(); o.type = "sine";
+      o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.25);
+      var g = huellkurve(t, 0.9 * v, 0.45); o.connect(g); g.connect(z); o.start(t); o.stop(t + 0.5);
+      geraeusch(t, "lowpass", 600, 0.25 * v, 0.08, z);
+    },
     "Crash": function (t, z, v) { geraeusch(t, "highpass", 4500, 0.35 * v, 1.4, z); }
   };
 

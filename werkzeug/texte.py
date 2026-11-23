@@ -517,6 +517,90 @@ LERNTEXTE = [
 {HOER_HINWEIS}
 """
 },
+# ===================================================================== 2010er
+{
+"jahrzehnt": "2010",
+"slug": "07-die-2010er",
+"titel": "Die 2010er: Rock im Zeitalter von Streaming",
+"kurz": "Rock ist nicht mehr die Musik Nummer eins, aber vielfältiger als je zuvor.",
+"inhalt": f"""
+<p class="lead">2017 passiert in den USA etwas, das es seit den 1950ern nicht gegeben hat: Hip-Hop und R&amp;B werden zur meistgehörten Musik, noch vor dem Rock. Rock ist nicht mehr automatisch die Musik der Jugend. Doch er verschwindet nicht, er verändert sich.</p>
+
+<h2>Die Stilrichtungen der 2010er</h2>
+{stil("Pop-Rock und Stadionrock", "ab ca. 2010", '''
+<p>Bands wie Imagine Dragons, Twenty One Pilots und Coldplay verbinden Rock mit Pop, Elektronik und Hip-Hop. Statt verzerrter Gitarren stehen oft Synthesizer, wuchtige Trommeln, Stampfen und Klatschen im Vordergrund. Die Refrains sind groß und zum Mitsingen gemacht, oft mit „Oh-oh“-Chören. Imagine Dragons stellten mit <em>Radioactive</em> einen Rekord auf: Der Song war 87 Wochen in den US-Charts, länger als jeder Song zuvor. Twenty One Pilots sind ein Duo aus Gesang mit Keyboard und Schlagzeug, der Sänger rappt und singt.</p>''')}
+<!--BEAT:2010-->
+{stil("Indie und Retro-Psychedelic", "ab ca. 2010", '''
+<p>Viele Indie-Bands greifen Klänge vergangener Jahrzehnte auf und mischen sie neu. Die Arctic Monkeys werden mit dem Album <em>AM</em> (2013) langsamer, bluesiger und wuchtiger. Tame Impala aus Australien verbinden Psychedelic Rock der 1960er mit Synthesizern und Tanzmusik. Hinter dem Bandnamen steckt vor allem ein Musiker, Kevin Parker, der fast alle Instrumente selbst einspielt.</p>''')}
+{stil("Blues- und Retro-Rock", "ab ca. 2010", '''
+<p>Andere Bands kehren zum handgemachten Rock zurück. The Black Keys spielen rauen Bluesrock. Royal Blood aus England sind ein Duo aus E-Bass und Schlagzeug, ganz ohne Gitarre: Der Bass wird mit Effekten so verfremdet, dass er wie Bass und Gitarre gleichzeitig klingt. Greta Van Fleet aus den USA klingen so sehr nach Led Zeppelin, dass viele Hörer*innen sie zunächst für eine Band aus den 1970ern halten. 2019 gewinnen sie einen Grammy für das beste Rockalbum.</p>''')}
+{stil("Metal", "ab ca. 2010", '''
+<p>Metal bleibt eine große, weltweite Szene mit eigenen Festivals, zum Beispiel dem Wacken Open Air in Schleswig-Holstein. Bring Me the Horizon aus England entwickeln sich vom harten <span class="fachwort">Metalcore</span> (Metal mit Hardcore-Punk und Brüllgesang) zu einem Mix aus Metal, Pop und Elektronik. Die schwedische Band Ghost tritt mit Masken und Kostümen auf. Babymetal aus Japan verbinden Heavy Metal mit japanischer Popmusik.</p>''')}
+
+<h2>Musikalische Merkmale der 2010er</h2>
+<ul>
+  <li><strong>Mischung:</strong> Die Grenzen zwischen Rock, Pop, Elektronik und Hip-Hop verschwimmen. Viele Rocksongs haben kaum noch E-Gitarren.</li>
+  <li><strong>Retro:</strong> Viele Bands greifen bewusst Klänge der 1960er und 1970er auf, mischen sie aber mit moderner Technik.</li>
+  <li><strong>Stampfen und Klatschen:</strong> Einfache, wuchtige Rhythmen statt aufwendiger Schlagzeugbegleitung.</li>
+  <li><strong>Kleine Besetzungen:</strong> Duos wie Royal Blood oder Twenty One Pilots klingen dank Effekten und Elektronik wie eine ganze Band.</li>
+  <li><strong>Kürzere Einleitungen:</strong> Beim Streaming zählt ein Song erst als gehört, wenn er mindestens 30 Sekunden lief. Deshalb beginnen viele Songs schnell mit Gesang oder Refrain, lange Gitarren-Intros werden seltener.</li>
+  <li><strong>Persönliche Texte:</strong> Viele Songs handeln von Ängsten, Druck und psychischer Gesundheit.</li>
+</ul>
+
+<h2>Wichtige Vertreter*innen</h2>
+{leute(
+ ("Imagine Dragons", "US-Band mit großen, stampfenden Refrains, eine der erfolgreichsten Rockbands des Jahrzehnts."),
+ ("Twenty One Pilots", "Duo, das Rock, Pop, Rap und Elektronik mischt. Ihr Song <em>Stressed Out</em> erzählt vom Druck, erwachsen zu werden."),
+ ("Arctic Monkeys", "Die britische Band aus den 2000ern bleibt erfolgreich und erfindet ihren Klang immer wieder neu."),
+ ("Tame Impala", "Projekt von Kevin Parker aus Australien: Psychedelic Rock mit Synthesizern."),
+ ("The Black Keys", "US-Duo aus Gitarre und Schlagzeug mit rauem Bluesrock."),
+ ("Royal Blood", "Britisches Duo aus E-Bass und Schlagzeug, ganz ohne Gitarre."),
+ ("Paramore", "Die Band um Hayley Williams wechselt vom Pop-Punk zu tanzbarem Pop-Rock mit Synthesizern."),
+ ("St. Vincent", "Gitarristin und Sängerin Annie Clark. Sie gewann als eine der wenigen Frauen einen Grammy in einer Rock-Kategorie."),
+ ("Wolf Alice", "Britische Band mit der Sängerin Ellie Rowsell. 2018 gewann sie den Mercury Prize für das beste britische Album."),
+ ("Ghost", "Schwedische Metal-Band, die mit Masken, Kostümen und eingängigen Melodien auftritt."),
+)}
+
+<div class="wusstest"><strong>Rock in Deutschland</strong>
+<ul>
+  <li><strong>Die Toten Hosen</strong> landen 2012 mit <em>Tage wie diese</em> einen ihrer größten Hits. Das Lied wird in Fußballstadien und auf Feiern gesungen.</li>
+  <li><strong>Kraftklub</strong> aus Chemnitz verbinden Indie-Rock, Punk und Sprechgesang auf Deutsch.</li>
+  <li><strong>AnnenMayKantereit</strong> aus Köln werden durch Straßenmusik und YouTube-Videos bekannt, ohne Plattenfirma.</li>
+  <li><strong>Jennifer Rostock</strong> mit der Sängerin Jennifer Weist verbinden Rock, Punk und Elektronik.</li>
+  <li><strong>Rammstein</strong> bleiben weltweit eine der größten Livebands. Ihre Konzerte sind riesige Shows mit Feuer und Pyrotechnik.</li>
+</ul></div>
+
+<h2>Technische Entwicklungen</h2>
+{technik(
+ ("ab 2010", "Streaming setzt sich durch", "Dienste wie Spotify (in Deutschland seit 2012), Apple Music und YouTube werden zur wichtigsten Art, Musik zu hören. Im Jahr 2018 verdient die Musikbranche in Deutschland zum ersten Mal mit Streaming mehr Geld als mit CDs und Schallplatten zusammen. Musikerinnen und Musiker bekommen pro gehörtem Song allerdings nur sehr wenig Geld."),
+ ("ab 2010", "Playlists und Algorithmen", "Streamingdienste stellen Playlists zusammen und schlagen Songs vor, die zum eigenen Geschmack passen sollen. Ein Computerprogramm (Algorithmus) entscheidet mit, welche Musik viele Menschen entdecken."),
+ ("2010", "Soziale Medien", "Über Instagram (ab 2010), YouTube und später TikTok zeigen Bands ihren Alltag, kündigen Konzerte an und sprechen direkt mit Fans. Ein kurzer Ausschnitt, der sich viral verbreitet, kann einen Song berühmt machen."),
+ ("2011", "Digitale Gitarrenverstärker", "Geräte wie der Kemper Profiler aus Deutschland ahmen den Klang echter Röhrenverstärker digital nach. Gitarrist*innen können so mit einem kleinen Gerät viele berühmte Verstärkerklänge nutzen."),
+ ("ab 2010", "Crowdfunding", "Bands sammeln über Internetplattformen Geld von ihren Fans, um ein Album oder eine Tour zu bezahlen, ohne Plattenfirma."),
+ ("ab 2010", "Comeback der Schallplatte", "Obwohl fast alle streamen, kaufen wieder mehr Menschen Schallplatten. Viele Fans wollen ein Album zum Anfassen, mit großem Cover."),
+)}
+
+<div class="merke"><strong>Merke</strong>
+<p>In den 2010ern verliert Rock seine Stellung als wichtigste Jugendmusik, Hip-Hop und Pop werden beliebter. Rock mischt sich mit Pop, Elektronik und Hip-Hop (zum Beispiel Imagine Dragons, Twenty One Pilots) oder greift Klänge der 1960er und 1970er neu auf (zum Beispiel Tame Impala, Greta Van Fleet). Streaming, Playlists und soziale Medien bestimmen, wie Musik gehört und bekannt wird. Gleichzeitig erlebt die Schallplatte ein Comeback.</p></div>
+
+<h2>Hörtipps</h2>
+{hoeren(
+ ("The Black Keys", "Lonely Boy", "2011"),
+ ("Kraftklub", "Songs für Liam", "2012"),
+ ("Die Toten Hosen", "Tage wie diese", "2012"),
+ ("Imagine Dragons", "Radioactive", "2012"),
+ ("Arctic Monkeys", "Do I Wanna Know?", "2013"),
+ ("Royal Blood", "Figure It Out", "2014"),
+ ("Twenty One Pilots", "Stressed Out", "2015"),
+ ("Tame Impala", "The Less I Know the Better", "2015"),
+ ("AnnenMayKantereit", "Pocahontas", "2016"),
+ ("Paramore", "Hard Times", "2017"),
+ ("Greta Van Fleet", "Highway Tune", "2017"),
+ ("Wolf Alice", "Don’t Delete the Kisses", "2017"),
+)}
+{HOER_HINWEIS}
+"""
+},
 ]
 
 
@@ -542,4 +626,7 @@ BEATS = {
 "2000": {"titel": "Indie-Rock zum Tanzen", "bpm": 126, "swing": 0,
          "text": "Die Bassdrum spielt auf jeder Zählzeit (Four-on-the-floor), die offene Hi-Hat jeweils dazwischen.",
          "spuren": {"Hi-Hat offen": "..x...x...x...x.", "Snare": "....x.......x...", "Bassdrum": "x...x...x...x..."}},
+"2010": {"titel": "Stampfen und Klatschen", "bpm": 92, "swing": 0,
+         "text": "Viele Rocksongs der 2010er setzen auf einfache, wuchtige Rhythmen: tiefe Trommeln und Klatschen auf 2 und 4, kaum Becken.",
+         "spuren": {"Klatschen": "....x.......x...", "Tom": "x.....x.x.....x.", "Bassdrum": "x.....x.x......."}},
 }

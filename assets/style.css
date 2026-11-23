@@ -583,6 +583,7 @@ main.stufe-gesperrt { display: none; }
 :root { --ozean: #0f6b84; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ozean: #63c3dc; } }
 .reihe-6 { --farbe: var(--ozean); --farbe-hell: color-mix(in srgb, var(--farbe) 11%, var(--flaeche)); }
+.reihe-7 { --farbe: var(--tinte); --farbe-hell: color-mix(in srgb, var(--farbe) 7%, var(--flaeche)); }
 .ill .k-violett { stroke: var(--violett); }
 .ill .tz { font-family: var(--schrift-text); font-size: 17px; fill: var(--tinte); }
 .ill .tg { font-family: var(--schrift-titel); font-weight: 800; font-size: 24px; fill: var(--tinte); }

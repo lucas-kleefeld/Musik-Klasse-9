@@ -1,6 +1,6 @@
 # Musik Klasse 9 – Rockgeschichte
 
-Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2000ern. Jeder Lerntext stellt ein Jahrzehnt vor:
+Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2010ern. Jeder Lerntext stellt ein Jahrzehnt vor:
 
 - die wichtigsten **Stilrichtungen** und ihre **musikalischen Merkmale**,
 - bekannte **Vertreter*innen**, auch aus Deutschland,
@@ -16,6 +16,7 @@ Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2000ern. Jede
 | 4 | Die 1980er | New Wave, Thrash und Hair Metal, Neue Deutsche Welle |
 | 5 | Die 1990er | Grunge, Alternative, Britpop, Crossover und Nu Metal, Pop-Punk |
 | 6 | Die 2000er | Garage-Rock-Revival, Indie, Pop-Punk und Emo, Rock im Internet |
+| 7 | Die 2010er | Pop-Rock und Stadionrock, Indie und Retro-Psychedelic, Blues- und Retro-Rock, Metal, Rock im Streaming-Zeitalter |
 
 Die Website: `index.html` (über GitHub Pages veröffentlicht). Keine Anmeldung, keine Datenübertragung, keine Inhalte von fremden Servern. Alle Zeichnungen sind selbst erstellt.
 
