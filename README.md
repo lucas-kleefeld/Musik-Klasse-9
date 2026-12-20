@@ -28,11 +28,13 @@ In [`freigabe.json`](freigabe.json) steht für jeden Lerntext `true` (sichtbar) 
 
 [`bewertungsbogen.html`](bewertungsbogen.html) enthält einen Bogen zum Ankreuzen pro Jahrzehnt (je eine A4-Seite): oben zum Abhaken, was genannt wird, unten die Kriterien aus dem Arbeitsauftrag mit 0 bis 3 Punkten (max. 54). Auf der Website: `…/bewertungsbogen.html` öffnen und „Alle Bögen drucken“. Die Seite ist nicht verlinkt.
 
+**Am Gerät bewerten:** [`bewertung.html`](bewertung.html) öffnen. Pro Schüler*in Jahrzehnt wählen, abhaken, Kriterien antippen; die Punkte werden zusammengezählt. Jede Bewertung lässt sich als ausgefüllter Bogen drucken, alle zusammen als CSV-Tabelle herunterladen. Gespeichert wird nur im Browser des Geräts (nichts wird übertragen); deshalb ab und zu „Sicherung herunterladen“.
+
 ## Für die Bearbeitung
 
 - `werkzeug/texte.py`: Lerntexte und Schlagzeug-Rhythmen
 - `werkzeug/zeichnungen.py`: alle Zeichnungen und Schaubilder
-- `werkzeug/bewertungsbogen.py`: erzeugt die Bewertungsbögen (`python3 bewertungsbogen.py`)
+- `werkzeug/bewertungsbogen.py`: erzeugt die Bewertungsbögen und die Lehrerseite `bewertung.html` (Logik in `assets/bewertung.js`) (`python3 bewertungsbogen.py`)
 - `werkzeug/bauen.py`: erzeugt die Seiten (`cd werkzeug && python3 bauen.py`)
 - `assets/rock.js`: Schlagzeug-Hörbeispiele
 - `assets/style.css`: Design (wie Musik Klasse 10)

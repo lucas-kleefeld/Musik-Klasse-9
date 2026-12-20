@@ -2,53 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Bewertungsbögen Vorträge Rockgeschichte</title>
-<style>
-@font-face { font-family: "Atkinson"; src: url(assets/fonts/AtkinsonHyperlegible-Regular.woff2); }
-@font-face { font-family: "Atkinson"; src: url(assets/fonts/AtkinsonHyperlegible-Bold.woff2); font-weight: 700; }
-@font-face { font-family: "Bricolage"; src: url(assets/fonts/BricolageGrotesque-ExtraBold.woff); font-weight: 800; }
-@page { size: A4; margin: 11mm 12mm; }
-* { box-sizing: border-box; }
-body { font-family: "Atkinson", Arial, sans-serif; color: #1d1b2e; margin: 0; background: #e9e6df; }
-.hinweis { max-width: 186mm; margin: 6mm auto; font-size: 11pt; }
-.hinweis button { font: inherit; padding: 2mm 5mm; border-radius: 2mm; border: 1px solid #1d1b2e; background: #fff; cursor: pointer; }
-.bogen { width: 186mm; margin: 6mm auto; background: #fff; padding: 6mm; font-size: 9.5pt; break-after: page; }
-.bogen:last-of-type { break-after: auto; }
-header { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 2.5px solid #1d1b2e; padding-bottom: 2.5mm; }
-.ober { margin: 0; font-size: 8.5pt; color: #8a4b12; letter-spacing: .03em; text-transform: uppercase; font-weight: 700; }
-h1 { font-family: "Bricolage", Arial, sans-serif; font-weight: 800; font-size: 22pt; margin: 1mm 0 0; line-height: 1.05; }
-h1 span { display: block; font-family: "Atkinson", Arial, sans-serif; font-size: 10.5pt; font-weight: 400; color: #555; margin-top: 1mm; }
-.felder { flex: none; width: 78mm; }
-.felder p { margin: 0 0 2.2mm; white-space: nowrap; }
-.ln { display: inline-block; border-bottom: 1px solid #1d1b2e; height: 4mm; vertical-align: bottom; }
-.w1 { width: 66mm; } .w6 { width: 64mm; } .w2 { width: 78mm; } .w3 { width: 26mm; } .w4 { width: 12mm; } .w5 { width: 18mm; }
-.abhaken { margin: 3mm 0; background: #f6f3ec; border-radius: 2mm; padding: 2.5mm 3mm; }
-.kopf { margin: 0 0 1.5mm; font-weight: 700; }
-.kopf small { font-weight: 400; color: #555; }
-.spalten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5mm 4mm; }
-.spalten .breit { grid-column: 1 / -1; }
-.spalten h3 { font-size: 8.5pt; margin: 0 0 .8mm; color: #8a4b12; text-transform: uppercase; letter-spacing: .03em; }
-.hk { display: block; font-size: 8.8pt; line-height: 1.35; }
-.breit .hk { display: inline-block; margin-right: 4mm; }
-.bew { width: 100%; border-collapse: collapse; }
-.bew th, .bew td { border: 1px solid #b9b4a8; padding: .9mm 2mm; }
-.bew tr:first-child th { font-size: 8pt; line-height: 1.15; font-weight: 700; background: #1d1b2e; color: #fff; border-color: #1d1b2e; }
-.bew tr:first-child th small { font-weight: 400; opacity: .8; }
-.bew td:not(:first-child), .bew th:not(:first-child) { width: 19mm; text-align: center; }
-.bew td:not(:first-child) { font-size: 11pt; line-height: 1; }
-.bew .gr th { background: #f0dcc2; text-align: left; font-size: 8.8pt; padding: .6mm 2mm; }
-.fuss { display: flex; gap: 6mm; margin-top: 3.5mm; }
-.summe { flex: none; width: 52mm; border: 1.5px solid #1d1b2e; border-radius: 2mm; padding: 2.5mm 3mm; }
-.summe p { margin: 0 0 3mm; font-weight: 700; }
-.summe p:last-child { margin: 0; }
-.bem { flex: 1; }
-.bem p { margin: 0; font-weight: 700; }
-.zl { display: block; border-bottom: 1px solid #b9b4a8; height: 6.5mm; }
-@media print {
-  body { background: #fff; }
-  .hinweis { display: none; }
-  .bogen { margin: 0; padding: 0; width: auto; }
-}
-</style></head>
+<link rel="stylesheet" href="assets/bewertungsbogen.css"></head>
 <body>
 <div class="hinweis"><p><b>Bewertungsbögen für die Vorträge</b> (für Lehrkräfte). Ein Bogen pro Jahrzehnt, je eine A4-Seite.
 Oben hakst du ab, was genannt wird, unten bewertest du die Kriterien aus dem Arbeitsauftrag mit 0 bis 3 Punkten.</p>

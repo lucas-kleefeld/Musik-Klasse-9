@@ -1,0 +1,61 @@
+/* Lehrerseite "Vorträge bewerten" (Bildschirm). Der Druck nutzt bewertungsbogen.css. */
+body.lk { background: #f3f0e9; font-size: 17px; }
+#app { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+#druck { display: none; }
+.lk-kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; border: 0; padding: 0; }
+.lk-kopf h1 { font-size: 34px; }
+.lk-rechts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lk button { font: inherit; font-size: 16px; padding: 9px 16px; border-radius: 10px; border: 1.5px solid #1d1b2e; background: #fff; color: #1d1b2e; cursor: pointer; }
+.lk button:disabled { opacity: .4; cursor: default; }
+.lk button.lk-haupt { background: #1d1b2e; color: #fff; font-weight: 700; }
+.lk button.lk-loeschen { border-color: #a3271b; color: #a3271b; }
+.lk button.lk-klein { padding: 4px 12px; font-size: 15px; }
+.lk-info { color: #555; font-size: 15px; margin: 0 0 6px; }
+.lk-meldung { color: #a3271b; font-weight: 700; min-height: 1.2em; margin: 6px 0; }
+.lk-leer { background: #fff; border-radius: 12px; padding: 24px; text-align: center; color: #555; }
+.lk-liste { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.lk-liste th, .lk-liste td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3ded3; }
+.lk-liste th { background: #1d1b2e; color: #fff; font-size: 14px; }
+.lk-zeile { cursor: pointer; }
+.lk-zeile:hover { background: #faf6ee; }
+.lk-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.lk-summe { font-weight: 700; background: #f0dcc2; border-radius: 999px; padding: 8px 16px; }
+.lk-felder { display: flex; gap: 12px; flex-wrap: wrap; background: #fff; border-radius: 12px; padding: 14px 16px; }
+.lk-feld { display: flex; flex-direction: column; gap: 4px; min-width: 110px; }
+.lk-feld span { font-size: 13px; font-weight: 700; color: #8a4b12; text-transform: uppercase; letter-spacing: .03em; }
+.lk-feld input, .lk-feld textarea { font: inherit; padding: 8px 10px; border: 1.5px solid #b9b4a8; border-radius: 8px; background: #fff; width: 100%; }
+.lk-block { background: #fff; border-radius: 12px; padding: 14px 16px; margin-top: 14px; }
+.lk-block h2 { font-size: 20px; margin: 0 0 10px; }
+.lk-block h2 small { font-weight: 400; color: #666; font-size: 14px; }
+.lk-jahrzehnte { display: flex; gap: 8px; flex-wrap: wrap; }
+.lk button.lk-jz.an, .lk button.lk-chip.an, .lk button.lk-wert.an { background: #1d1b2e; color: #fff; }
+.lk-genannt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 16px; }
+.lk-ggruppe.breit { grid-column: 1 / -1; }
+.lk-ggruppe h3 { font-size: 13px; margin: 0 0 6px; color: #8a4b12; text-transform: uppercase; letter-spacing: .03em; }
+.lk button.lk-chip { display: inline-block; margin: 0 6px 6px 0; padding: 6px 12px; font-size: 15px; border-radius: 999px; border-color: #b9b4a8; text-align: left; }
+.lk button.lk-chip.an::before { content: "✓ "; }
+.lk-krit { width: 100%; border-collapse: collapse; }
+.lk-krit th, .lk-krit td { padding: 6px 8px; border-bottom: 1px solid #e3ded3; }
+.lk-krit tr:first-child th { font-size: 13px; color: #555; font-weight: 700; }
+.lk-krit td:not(:first-child), .lk-krit tr:first-child th:not(:first-child) { text-align: center; width: 96px; }
+.lk-krit .gr th { background: #f0dcc2; text-align: left; font-size: 14px; }
+.lk button.lk-wert { width: 52px; padding: 8px 0; font-weight: 700; border-color: #b9b4a8; }
+.lk-abschluss { display: flex; gap: 16px; align-items: flex-start; }
+.lk-note { flex: none; width: 120px; }
+@media (max-width: 720px) {
+  .lk-genannt { grid-template-columns: 1fr 1fr; }
+  .lk-krit td:not(:first-child) { width: auto; }
+  .lk button.lk-wert { width: 40px; }
+}
+/* Ausgefüllter Bogen im Druck */
+#druck .wert { display: inline-block; min-width: 18mm; border-bottom: 1px solid #1d1b2e; font-weight: 700; }
+#druck .felder .wert { min-width: 62mm; }
+#druck .felder .wert.k { min-width: 20mm; }
+#druck .hk.an { font-weight: 700; }
+#druck .bew td.an { font-weight: 700; }
+#druck .bemtext { border-bottom: 1px solid #b9b4a8; min-height: 19mm; font-size: 9.5pt; padding-top: 1mm; }
+@media print {
+  #app { display: none; }
+  #druck { display: block; }
+  body.lk { background: #fff; }
+}
