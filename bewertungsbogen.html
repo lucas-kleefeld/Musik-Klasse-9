@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Bewertungsbögen Vorträge Rockgeschichte</title>
+<style>
+@font-face { font-family: "Atkinson"; src: url(assets/fonts/AtkinsonHyperlegible-Regular.woff2); }
+@font-face { font-family: "Atkinson"; src: url(assets/fonts/AtkinsonHyperlegible-Bold.woff2); font-weight: 700; }
+@font-face { font-family: "Bricolage"; src: url(assets/fonts/BricolageGrotesque-ExtraBold.woff); font-weight: 800; }
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "Atkinson", Arial, sans-serif; color: #1d1b2e; margin: 0; background: #e9e6df; }
+.hinweis { max-width: 186mm; margin: 6mm auto; font-size: 11pt; }
+.hinweis button { font: inherit; padding: 2mm 5mm; border-radius: 2mm; border: 1px solid #1d1b2e; background: #fff; cursor: pointer; }
+.bogen { width: 186mm; margin: 6mm auto; background: #fff; padding: 6mm; font-size: 9.5pt; break-after: page; }
+.bogen:last-of-type { break-after: auto; }
+header { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 2.5px solid #1d1b2e; padding-bottom: 2.5mm; }
+.ober { margin: 0; font-size: 8.5pt; color: #8a4b12; letter-spacing: .03em; text-transform: uppercase; font-weight: 700; }
+h1 { font-family: "Bricolage", Arial, sans-serif; font-weight: 800; font-size: 22pt; margin: 1mm 0 0; line-height: 1.05; }
+h1 span { display: block; font-family: "Atkinson", Arial, sans-serif; font-size: 10.5pt; font-weight: 400; color: #555; margin-top: 1mm; }
+.felder { flex: none; width: 78mm; }
+.felder p { margin: 0 0 2.2mm; white-space: nowrap; }
+.ln { display: inline-block; border-bottom: 1px solid #1d1b2e; height: 4mm; vertical-align: bottom; }
+.w1 { width: 64mm; } .w2 { width: 78mm; } .w3 { width: 26mm; } .w4 { width: 12mm; } .w5 { width: 18mm; }
+.abhaken { margin: 3mm 0; background: #f6f3ec; border-radius: 2mm; padding: 2.5mm 3mm; }
+.kopf { margin: 0 0 1.5mm; font-weight: 700; }
+.kopf small { font-weight: 400; color: #555; }
+.spalten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5mm 4mm; }
+.spalten .breit { grid-column: 1 / -1; }
+.spalten h3 { font-size: 8.5pt; margin: 0 0 .8mm; color: #8a4b12; text-transform: uppercase; letter-spacing: .03em; }
+.hk { display: block; font-size: 8.8pt; line-height: 1.35; }
+.breit .hk { display: inline-block; margin-right: 4mm; }
+.bew { width: 100%; border-collapse: collapse; }
+.bew th, .bew td { border: 1px solid #b9b4a8; padding: .9mm 2mm; }
+.bew tr:first-child th { font-size: 8pt; line-height: 1.15; font-weight: 700; background: #1d1b2e; color: #fff; border-color: #1d1b2e; }
+.bew tr:first-child th small { font-weight: 400; opacity: .8; }
+.bew td:not(:first-child), .bew th:not(:first-child) { width: 19mm; text-align: center; }
+.bew td:not(:first-child) { font-size: 11pt; line-height: 1; }
+.bew .gr th { background: #f0dcc2; text-align: left; font-size: 8.8pt; padding: .6mm 2mm; }
+.fuss { display: flex; gap: 6mm; margin-top: 3.5mm; }
+.summe { flex: none; width: 52mm; border: 1.5px solid #1d1b2e; border-radius: 2mm; padding: 2.5mm 3mm; }
+.summe p { margin: 0 0 3mm; font-weight: 700; }
+.summe p:last-child { margin: 0; }
+.bem { flex: 1; }
+.bem p { margin: 0; font-weight: 700; }
+.zl { display: block; border-bottom: 1px solid #b9b4a8; height: 6.5mm; }
+@media print {
+  body { background: #fff; }
+  .hinweis { display: none; }
+  .bogen { margin: 0; padding: 0; width: auto; }
+}
+</style></head>
+<body>
+<div class="hinweis"><p><b>Bewertungsbögen für die Vorträge</b> (für Lehrkräfte). Ein Bogen pro Jahrzehnt, je eine A4-Seite.
+Oben hakst du ab, was genannt wird, unten bewertest du die Kriterien aus dem Arbeitsauftrag mit 0 bis 3 Punkten.</p>
+<p><button onclick="window.print()">Alle Bögen drucken</button></p></div>
+
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 1950er <span>Rock ’n’ Roll</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ USA nach dem Krieg</span><span class="hk">☐ Neue Jugendkultur</span><span class="hk">☐ Wurzeln: Rhythm and Blues, Country, Gospel</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Rock ’n’ Roll</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Bluesschema</span><span class="hk">☐ Backbeat</span><span class="hk">☐ Shuffle</span><span class="hk">☐ Besetzung</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Single-Schallplatte</span><span class="hk">☐ E-Gitarre mit Massivkorpus</span><span class="hk">☐ Jukebox</span><span class="hk">☐ E-Bass</span><span class="hk">☐ Transistorradio</span><span class="hk">☐ Fernsehen</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ Sister Rosetta Tharpe</span><span class="hk">☐ Chuck Berry</span><span class="hk">☐ Little Richard</span><span class="hk">☐ Elvis Presley</span><span class="hk">☐ Bill Haley &amp; His Comets</span><span class="hk">☐ Buddy Holly</span><span class="hk">☐ Wanda Jackson</span><span class="hk">☐ Jerry Lee Lewis</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 1960er <span>Beat, Folk-Rock und Psychedelic Rock</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ „British Invasion“</span><span class="hk">☐ Protest und Hippie-Bewegung</span><span class="hk">☐ Woodstock-Festival</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Beat</span><span class="hk">☐ Folk-Rock</span><span class="hk">☐ Psychedelic Rock</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Riff</span><span class="hk">☐ Langspielplatte (LP)</span><span class="hk">☐ Konzeptalbum</span><span class="hk">☐ Tonstudio als Instrument</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Verzerrer (Fuzz-Pedal)</span><span class="hk">☐ Röhrenverstärker</span><span class="hk">☐ Mehrspuraufnahme</span><span class="hk">☐ Moog-Synthesizer</span><span class="hk">☐ Wah-Wah-Pedal</span><span class="hk">☐ Große Festivals</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ The Beatles</span><span class="hk">☐ The Rolling Stones</span><span class="hk">☐ The Who</span><span class="hk">☐ The Kinks</span><span class="hk">☐ Bob Dylan</span><span class="hk">☐ The Beach Boys</span><span class="hk">☐ Jimi Hendrix</span><span class="hk">☐ Janis Joplin</span><span class="hk">☐ Grace Slick</span><span class="hk">☐ The Doors</span><span class="hk">☐ Rock in Deutschland</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 1970er <span>Hard Rock, Heavy Metal, Prog, Glam und Punk</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ Stile entfernen sich voneinander</span><span class="hk">☐ Große Shows und Stadionkonzerte</span><span class="hk">☐ Punk als Gegenbewegung</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Hard Rock</span><span class="hk">☐ Heavy Metal</span><span class="hk">☐ Progressive Rock</span><span class="hk">☐ Glam Rock</span><span class="hk">☐ Punk</span><span class="hk">☐ Krautrock / Deutschrock</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Gitarrenriff</span><span class="hk">☐ Gitarrensolo</span><span class="hk">☐ Synthesizer / Keyboards</span><span class="hk">☐ Sozialkritische Texte</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Musikkassette</span><span class="hk">☐ Minimoog</span><span class="hk">☐ Studios mit 16 und 24 Spuren</span><span class="hk">☐ Stadionkonzerte</span><span class="hk">☐ Walkman</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ Led Zeppelin</span><span class="hk">☐ Black Sabbath</span><span class="hk">☐ Pink Floyd</span><span class="hk">☐ Queen</span><span class="hk">☐ David Bowie</span><span class="hk">☐ Suzi Quatro</span><span class="hk">☐ Heart</span><span class="hk">☐ Patti Smith</span><span class="hk">☐ Ramones</span><span class="hk">☐ Sex Pistols</span><span class="hk">☐ Rock in Deutschland</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 1980er <span>New Wave, Metal und Neue Deutsche Welle</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ Musikvideo und Aussehen werden wichtig</span><span class="hk">☐ Benefizkonzert Live Aid 1985</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ New Wave</span><span class="hk">☐ Heavy Metal / Thrash Metal</span><span class="hk">☐ Hair Metal / Stadionrock</span><span class="hk">☐ Neue Deutsche Welle</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Gated Reverb</span><span class="hk">☐ Power-Ballade</span><span class="hk">☐ Drumcomputer</span><span class="hk">☐ Virtuose Gitarrensoli</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Walkman</span><span class="hk">☐ Drumcomputer und Sampler</span><span class="hk">☐ MTV und Musikvideo</span><span class="hk">☐ CD</span><span class="hk">☐ MIDI</span><span class="hk">☐ Digitale Synthesizer</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ The Police</span><span class="hk">☐ Blondie</span><span class="hk">☐ Joan Jett</span><span class="hk">☐ Pat Benatar</span><span class="hk">☐ U2</span><span class="hk">☐ Bruce Springsteen</span><span class="hk">☐ Metallica</span><span class="hk">☐ Bon Jovi</span><span class="hk">☐ Nena</span><span class="hk">☐ Herbert Grönemeyer</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 1990er <span>Grunge, Britpop und Crossover</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ Grunge aus Seattle</span><span class="hk">☐ Gegenbewegung zum glatten 80er-Rock</span><span class="hk">☐ Beginn des Internets</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Grunge</span><span class="hk">☐ Alternative / Indie</span><span class="hk">☐ Britpop</span><span class="hk">☐ Crossover / Nu Metal</span><span class="hk">☐ Pop-Punk / Riot Grrrl</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Laut-leise-Prinzip</span><span class="hk">☐ Unplugged</span><span class="hk">☐ Crossover</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Musik am Computer</span><span class="hk">☐ MP3-Format</span><span class="hk">☐ Internet</span><span class="hk">☐ CD-Brenner</span><span class="hk">☐ Napster</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ Nirvana</span><span class="hk">☐ Pearl Jam</span><span class="hk">☐ Red Hot Chili Peppers</span><span class="hk">☐ Radiohead</span><span class="hk">☐ Oasis</span><span class="hk">☐ Green Day</span><span class="hk">☐ Alanis Morissette</span><span class="hk">☐ The Cranberries</span><span class="hk">☐ Rage Against the Machine</span><span class="hk">☐ Courtney Love</span><span class="hk">☐ Rammstein</span><span class="hk">☐ Guano Apes</span><span class="hk">☐ Die Ärzte</span><span class="hk">☐ Die Toten Hosen</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 2000er <span>Garage-Rock, Emo und Rock im Internet</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ Rückkehr zum rohen Gitarrenrock</span><span class="hk">☐ Rock verliert in den Charts an Bedeutung</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Garage-Rock-Revival / Indie-Rock</span><span class="hk">☐ Nu Metal / Alternative Metal</span><span class="hk">☐ Pop-Punk / Emo</span><span class="hk">☐ Stadionrock</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Four-on-the-floor</span><span class="hk">☐ Stilmischung</span><span class="hk">☐ Emo</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Aufnehmen am Laptop</span><span class="hk">☐ MP3-Player / iPod</span><span class="hk">☐ Musik zum Herunterladen</span><span class="hk">☐ MySpace</span><span class="hk">☐ YouTube</span><span class="hk">☐ Musik-Videospiele</span><span class="hk">☐ Smartphone</span><span class="hk">☐ Streaming</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ The Strokes</span><span class="hk">☐ The White Stripes</span><span class="hk">☐ Yeah Yeah Yeahs</span><span class="hk">☐ Arctic Monkeys</span><span class="hk">☐ Linkin Park</span><span class="hk">☐ Evanescence</span><span class="hk">☐ Avril Lavigne</span><span class="hk">☐ Paramore</span><span class="hk">☐ Green Day</span><span class="hk">☐ Muse</span><span class="hk">☐ Wir sind Helden</span><span class="hk">☐ Juli</span><span class="hk">☐ Silbermond</span><span class="hk">☐ Tokio Hotel</span><span class="hk">☐ Sportfreunde Stiller</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+<section class="bogen">
+  <header>
+    <div>
+      <p class="ober">Bewertungsbogen · Vortrag Rockgeschichte</p>
+      <h1>Die 2010er <span>Rock im Zeitalter von Streaming</span></h1>
+    </div>
+    <div class="felder">
+      <p>Gruppe: <span class="ln w1"></span></p>
+      <p><span class="ln w2"></span></p>
+      <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
+    </div>
+  </header>
+
+  <div class="abhaken">
+    <p class="kopf">Genannt? <small>(zum Abhaken während des Vortrags)</small></p>
+    <div class="spalten">
+      <div><h3>Hintergrund</h3><span class="hk">☐ Streaming setzt sich durch</span><span class="hk">☐ Rock mischt sich mit Pop und Elektronik</span></div>
+      <div><h3>Stilrichtungen</h3><span class="hk">☐ Pop-Rock / Stadionrock</span><span class="hk">☐ Indie / Retro-Psychedelic</span><span class="hk">☐ Blues- und Retro-Rock</span><span class="hk">☐ Metal</span></div>
+      <div><h3>Fachbegriffe / Merkmale</h3><span class="hk">☐ Retro</span><span class="hk">☐ Stampfen und Klatschen</span><span class="hk">☐ Kleine Besetzungen</span><span class="hk">☐ Persönliche Texte</span></div>
+      <div><h3>Technik</h3><span class="hk">☐ Streaming</span><span class="hk">☐ Playlists und Algorithmen</span><span class="hk">☐ Soziale Medien</span><span class="hk">☐ Crowdfunding</span><span class="hk">☐ Comeback der Schallplatte</span><span class="hk">☐ Digitale Gitarrenverstärker</span></div>
+      <div class="breit"><h3>Musiker*innen und Bands</h3><span class="hk">☐ Imagine Dragons</span><span class="hk">☐ Twenty One Pilots</span><span class="hk">☐ Arctic Monkeys</span><span class="hk">☐ Tame Impala</span><span class="hk">☐ The Black Keys</span><span class="hk">☐ Royal Blood</span><span class="hk">☐ Paramore</span><span class="hk">☐ St. Vincent</span><span class="hk">☐ Wolf Alice</span><span class="hk">☐ Ghost</span><span class="hk">☐ Die Toten Hosen</span><span class="hk">☐ Kraftklub</span><span class="hk">☐ AnnenMayKantereit</span><span class="hk">☐ Jennifer Rostock</span><span class="hk">☐ Rammstein</span></div>
+    </div>
+  </div>
+
+  <table class="bew">
+    <tr><th></th><th>voll erfüllt<br><small>3</small></th><th>weitgehend<br><small>2</small></th><th>teilweise<br><small>1</small></th><th>nicht<br><small>0</small></th></tr>
+    <tr class="gr"><th colspan="5">Inhalt</th></tr><tr><td>Geschichtlicher Hintergrund kurz beschrieben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtigste Stilrichtungen und ihre Merkmale vorgestellt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wichtige Musiker*innen und Bands genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Technische Entwicklungen erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Fachbegriffe verwendet und erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Folien</th></tr><tr><td>Titelfolie und Gliederung</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Wenige Stichpunkte pro Folie</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gut lesbare Schrift, passende Bilder</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Quellenfolie am Ende</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Vortrag</th></tr><tr><td>Frei gesprochen, nicht abgelesen</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Laut und deutlich, Blickkontakt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Gegliedert in Einleitung, Hauptteil, Schluss</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Höchstens 15 Minuten</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Hörbeispiele</th></tr><tr><td>Mindestens zwei kurze Hörbeispiele</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Titel, Interpret*in und Jahr genannt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>Hörbare Merkmale erklärt</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr class="gr"><th colspan="5">Quellen</th></tr><tr><td>Mindestens drei Quellen, vollständig angegeben</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>In eigenen Worten formuliert</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="fuss">
+    <div class="summe"><p>Punkte: <span class="ln w5"></span> / 54</p><p>Note: <span class="ln w5"></span></p></div>
+    <div class="bem"><p>Bemerkungen:</p><span class="zl"></span><span class="zl"></span><span class="zl"></span></div>
+  </div>
+</section>
+</body></html>

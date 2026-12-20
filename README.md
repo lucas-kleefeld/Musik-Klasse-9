@@ -24,10 +24,15 @@ Die Website: `index.html` (über GitHub Pages veröffentlicht). Keine Anmeldung,
 
 In [`freigabe.json`](freigabe.json) steht für jeden Lerntext `true` (sichtbar) oder `false` (gesperrt). Datei auf GitHub öffnen, auf den Stift klicken, Wert ändern, „Commit changes“ klicken. Nach etwa zwei Minuten ist die Website aktualisiert.
 
+## Bewertungsbögen für die Vorträge (für Lehrkräfte)
+
+[`bewertungsbogen.html`](bewertungsbogen.html) enthält einen Bogen zum Ankreuzen pro Jahrzehnt (je eine A4-Seite): oben zum Abhaken, was genannt wird, unten die Kriterien aus dem Arbeitsauftrag mit 0 bis 3 Punkten (max. 54). Auf der Website: `…/bewertungsbogen.html` öffnen und „Alle Bögen drucken“. Die Seite ist nicht verlinkt.
+
 ## Für die Bearbeitung
 
 - `werkzeug/texte.py`: Lerntexte und Schlagzeug-Rhythmen
 - `werkzeug/zeichnungen.py`: alle Zeichnungen und Schaubilder
+- `werkzeug/bewertungsbogen.py`: erzeugt die Bewertungsbögen (`python3 bewertungsbogen.py`)
 - `werkzeug/bauen.py`: erzeugt die Seiten (`cd werkzeug && python3 bauen.py`)
 - `assets/rock.js`: Schlagzeug-Hörbeispiele
 - `assets/style.css`: Design (wie Musik Klasse 10)
