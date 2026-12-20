@@ -133,8 +133,8 @@ def bogen(j):
       <h1>{e(j["titel"])} <span>{e(j["unter"])}</span></h1>
     </div>
     <div class="felder">
-      <p>Gruppe: <span class="ln w1"></span></p>
-      <p><span class="ln w2"></span></p>
+      <p>Name: <span class="ln w1"></span></p>
+      <p>Klasse: <span class="ln w6"></span></p>
       <p>Datum: <span class="ln w3"></span> Dauer: <span class="ln w4"></span> Min.</p>
     </div>
   </header>
@@ -184,7 +184,7 @@ h1 span {{ display: block; font-family: "Atkinson", Arial, sans-serif; font-size
 .felder {{ flex: none; width: 78mm; }}
 .felder p {{ margin: 0 0 2.2mm; white-space: nowrap; }}
 .ln {{ display: inline-block; border-bottom: 1px solid #1d1b2e; height: 4mm; vertical-align: bottom; }}
-.w1 {{ width: 64mm; }} .w2 {{ width: 78mm; }} .w3 {{ width: 26mm; }} .w4 {{ width: 12mm; }} .w5 {{ width: 18mm; }}
+.w1 {{ width: 66mm; }} .w6 {{ width: 64mm; }} .w2 {{ width: 78mm; }} .w3 {{ width: 26mm; }} .w4 {{ width: 12mm; }} .w5 {{ width: 18mm; }}
 .abhaken {{ margin: 3mm 0; background: #f6f3ec; border-radius: 2mm; padding: 2.5mm 3mm; }}
 .kopf {{ margin: 0 0 1.5mm; font-weight: 700; }}
 .kopf small {{ font-weight: 400; color: #555; }}
