@@ -648,3 +648,10 @@ main.stufe-gesperrt { display: none; }
 .uebung-block { margin: 2.5rem 0; }
 .uebung-block > h2 { margin-bottom: 0.3rem; }
 .uebung-block > .hinweis { margin-top: 0; }
+.schreib-wahl-titel { font-weight: 700; margin: 0.6rem 0 0.3rem; }
+.schreib-aufgabe .wahl { margin-bottom: 0.8rem; }
+.pa-gesamt { margin: 2rem 0; padding: 1.1rem 1.3rem; border: 2px solid var(--tinte); border-radius: var(--radius); background: var(--flaeche); }
+.pa-gesamt h2 { margin: 0 0 0.4rem; }
+.pa-gesamt table { border-collapse: collapse; margin-top: 0.5rem; }
+.pa-gesamt th, .pa-gesamt td { border: 1px solid var(--linie); padding: 0.3rem 0.8rem; text-align: left; }
+.pa-uhr { position: sticky; top: 0.5rem; z-index: 5; float: right; background: var(--flaeche); border: 2px solid var(--linie); border-radius: 999px; padding: 0.3rem 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }

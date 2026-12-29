@@ -146,7 +146,7 @@ if len(frei_kat) >= 2:
   {block(1, "Welches Jahrzehnt?", "Ordne jede Aussage dem passenden Jahrzehnt zu.", uebung("sortieren", {"kategorien": frei_kat, "eintraege": wj}))}
   {block(2, "Wer gehört wohin?", "Ordne jede Band und jede*n Musiker*in dem Jahrzehnt zu, in dem sie bekannt wurden.", uebung("sortieren", {"kategorien": frei_kat, "eintraege": ww}))}
   {block(3, "Zu jedem Jahrzehnt einen Namen", "Nenne zu jedem Jahrzehnt eine Band oder eine*n Musiker*in.", uebung("nennen", {"zeilen": zeilen}))}
-  <nav class="weiter" aria-label="Navigation"><a href="../index.html#ueben">Zur Übersicht</a><a href="../kursarbeit/probearbeit.html">Weiter: Probearbeit</a></nav>
+  <nav class="weiter" aria-label="Navigation"><a href="../index.html#ueben">Zur Übersicht</a><a href="../kursarbeit/probearbeit-online.html">Weiter: Probearbeit online</a></nav>
 </article>"""
     seite("uebungen/gemischt.html", "Alle Jahrzehnte gemischt", inhalt,
           krumen=[(THEMA, "../index.html"), ("Üben: gemischt", None)], beschreibung="Gemischte Übungen zu allen Jahrzehnten der Rockgeschichte.", skripte=["assets/uebungen.js"])
@@ -155,9 +155,53 @@ if len(frei_kat) >= 2:
 shutil.rmtree(os.path.join(REPO, "kursarbeit"), ignore_errors=True)
 seite("kursarbeit/probearbeit.html", "Probearbeit Rockgeschichte", f"""
 <div class="spalte breit-druck">
-  <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Probearbeit drucken</button><a class="knopf leise" href="probearbeit-loesung.html">Lösung (erst nach dem Bearbeiten ansehen)</a></div>
+  <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Probearbeit drucken</button><a class="knopf leise" href="probearbeit-online.html">Online bearbeiten</a><a class="knopf leise" href="probearbeit-loesung.html">Lösung (erst nach dem Bearbeiten ansehen)</a></div>
   {PA.aufgaben()}
 </div>""", krumen=[(THEMA, "../index.html"), ("Probearbeit", None)], beschreibung="Probearbeit zur Rockgeschichte zum Ausdrucken (30 Minuten).", stil=PA.CSS)
+# Online-Fassung der Probearbeit
+_sc = [{"frage": f, "optionen": o, "richtig": r} for f, o, r in PA.SC]
+_nennen = [{"frage": f"Die {j}", "anzahl": 2, "namen": UD.JAHRZEHNTE[int(j[:4])]["namen"]} for j in PA.NENNEN]
+_wahl = [{"name": name, "muster": UD.JAHRZEHNTE[jz]["muster"],
+          "kriterien": [{"titel": k, "punkte": pkt, "text": (a if jz == 1950 else b)} for k, pkt, a, b in PA.ERWARTUNG]}
+         for name, jz in (("die 1950er", 1950), ("die 1980er", 1980))]
+_gesamt_js = """
+(function () {
+  var teile = {}, max = {a1: 12, a2: 8, a3: 10};
+  var boxen = {a1: document.getElementById("pa-a1"), a2: document.getElementById("pa-a2"), a3: document.getElementById("pa-a3")};
+  var aus = document.getElementById("pa-gesamt");
+  window.Fortschritt = { melden: function (container, anteil) {
+    for (var k in boxen) if (boxen[k].contains(container)) teile[k] = Math.round(anteil * max[k] * 2) / 2;
+    var z = ["a1", "a2", "a3"].map(function (k) { return "<tr><td>Aufgabe " + k.slice(1) + "</td><td>" + (k in teile ? teile[k] : "noch offen") + "</td><td>" + max[k] + "</td></tr>"; }).join("");
+    var fertig = Object.keys(teile).length === 3;
+    var summe = fertig ? teile.a1 + teile.a2 + teile.a3 : null;
+    aus.hidden = false;
+    aus.innerHTML = "<h2>Dein Ergebnis</h2><p>" + (fertig ? "Du hast <strong>" + String(summe).replace(".", ",") + " von 30 Punkten</strong>. Aufgabe 3 hast du selbst bewertet." : "Bearbeite alle drei Aufgaben, dann siehst du hier deine Gesamtpunktzahl.") + "</p><table><tr><th>Aufgabe</th><th>Punkte</th><th>max.</th></tr>" + z + "</table>";
+  } };
+  var uhr = document.getElementById("pa-uhr"), ende = null, t = null;
+  uhr.addEventListener("click", function () {
+    if (t) return;
+    ende = Date.now() + 30 * 60000;
+    t = setInterval(function () {
+      var r = Math.max(0, Math.round((ende - Date.now()) / 1000));
+      uhr.textContent = "noch " + Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2) + " min";
+      if (!r) { clearInterval(t); uhr.textContent = "Die 30 Minuten sind um."; }
+    }, 1000);
+  });
+})();
+"""
+seite("kursarbeit/probearbeit-online.html", "Probearbeit online", f"""
+<article class="spalte">
+  <button class="pa-uhr knopf leise" id="pa-uhr" type="button">⏱ 30 Minuten starten</button>
+  <p class="kapitel-nr">Probearbeit · online</p>
+  <h1>Probearbeit Rockgeschichte</h1>
+  <p class="einleitung">30 Minuten · keine Hilfsmittel · 30 Punkte. Bearbeite die Aufgaben wie in einer Kursarbeit. Die Lösungen siehst du erst, wenn eine Aufgabe ganz bearbeitet ist. Nichts wird gespeichert oder verschickt: Wenn du die Seite neu lädst, sind deine Antworten weg.</p>
+  <section class="uebung-block" id="pa-a1"><h2>Aufgabe 1: Wissen zu den Jahrzehnten <small>(12 Punkte)</small></h2><p class="hinweis">Es ist immer genau eine Antwort richtig. Je 1 Punkt.</p>{uebung("quiz", {"fragen": _sc, "mischen": False})}</section>
+  <section class="uebung-block" id="pa-a2"><h2>Aufgabe 2: Bands und Musiker*innen <small>(8 Punkte)</small></h2><p class="hinweis">Nenne zu jedem Jahrzehnt zwei Bands oder Musiker*innen. Je 1 Punkt.</p>{uebung("nennen", {"zeilen": _nennen})}</section>
+  <section class="uebung-block" id="pa-a3"><h2>Aufgabe 3: Ein Jahrzehnt beschreiben <small>(10 Punkte)</small></h2><p class="hinweis">Gehe ein auf: Zeit, Ort und Hintergrund · Stilrichtung(en) und mindestens zwei musikalische Merkmale · mindestens eine Band oder ein*e Musiker*in · mindestens zwei technische Entwicklungen. Verwende Fachbegriffe.</p>{uebung("schreiben", {"aufgaben": [{"frage": "Wähle eines der beiden Jahrzehnte und beschreibe es in einem zusammenhängenden Text (etwa 8 bis 10 Sätze).", "wahl": _wahl, "minWoerter": 70, "knopf": "Fertig: Text bewerten"}]})}</section>
+  <div class="pa-gesamt" id="pa-gesamt" role="status" aria-live="polite" hidden></div>
+  <nav class="weiter" aria-label="Navigation"><a href="../index.html#ueben">Zur Übersicht</a><a href="probearbeit.html">Probearbeit zum Ausdrucken</a></nav>
+</article>
+<script>{_gesamt_js}</script>""", krumen=[(THEMA, "../index.html"), ("Probearbeit online", None)], beschreibung="Probearbeit zur Rockgeschichte zum Bearbeiten am Gerät (30 Minuten).", skripte=["assets/uebungen.js"])
 seite("kursarbeit/probearbeit-loesung.html", "Lösung der Probearbeit", f"""
 <div class="spalte breit-druck">
   <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Lösung drucken</button><a class="knopf leise" href="probearbeit.html">Zurück zur Probearbeit</a></div>
@@ -180,7 +224,8 @@ for i, lt in enumerate(LERNTEXTE):
 ueben_karten = "".join(f'<li class="reihe-{nr}"><a href="uebungen/{lt["jahrzehnt"]}er.html"><span class="titel">Üben: Die {lt["jahrzehnt"]}er</span><span class="info">Quiz · Namen nennen · Jahrzehnt beschreiben</span></a></li>' for nr, lt in freie)
 if len(freie) >= 2:
     ueben_karten += '<li style="--farbe: var(--eosin)"><a href="uebungen/gemischt.html"><span class="titel">Alle Jahrzehnte gemischt</span><span class="info">Welches Jahrzehnt? · Wer gehört wohin?</span></a></li>'
-ueben_karten += '<li style="--farbe: var(--tinte)"><a href="kursarbeit/probearbeit.html"><span class="titel">Probearbeit</span><span class="info">Zum Ausdrucken · 30 Minuten · mit Lösung</span></a></li>'
+ueben_karten += '<li style="--farbe: var(--tinte)"><a href="kursarbeit/probearbeit.html"><span class="titel">Probearbeit zum Ausdrucken</span><span class="info">30 Minuten · mit Lösung</span></a></li>'
+ueben_karten += '<li style="--farbe: var(--malachit)"><a href="kursarbeit/probearbeit-online.html"><span class="titel">Probearbeit online</span><span class="info">Am Gerät bearbeiten · 30 Minuten · mit Punkten</span></a></li>'
 
 seite("index.html", THEMA, f"""
 <section class="buehne">

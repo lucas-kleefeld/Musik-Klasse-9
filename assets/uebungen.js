@@ -437,26 +437,45 @@
   }
 
   /* ---------- Schreibtraining ----------
-     daten.aufgaben: [{ frage, checkliste: [...], muster, minWoerter }] */
+     daten.aufgaben: [{ frage, hinweis, checkliste: [...], muster, minWoerter }]
+     Mit Wahl: wahl: [{ name, muster, kriterien: [{ text, punkte }] }]
+     Mit kriterien gibt es eine Selbsteinschätzung mit Punkten (wird an die Seite gemeldet). */
   function schreiben(container, daten) {
     daten.aufgaben.forEach(function (a, nr) {
       var box = el("div", { class: "frage schreib-aufgabe" });
       var id = "s" + Math.random().toString(36).slice(2, 8);
       box.appendChild(el("h3", {}, [el("span", { class: "nummer", text: (nr + 1) + "." }), document.createTextNode(a.frage)]));
       if (a.hinweis) box.appendChild(el("p", { class: "legende", text: a.hinweis }));
-      var feld = el("textarea", { id: id, rows: "8", class: "schreibfeld", "aria-label": "Deine Antwort zu Aufgabe " + (nr + 1) });
+      var gewaehlt = a.wahl ? null : a;
+      if (a.wahl) {
+        var wahl = el("div", { class: "wahl", role: "group", "aria-label": "Jahrzehnt wählen" });
+        a.wahl.forEach(function (w) {
+          var b = el("button", { type: "button", "aria-pressed": "false", text: w.name });
+          b.addEventListener("click", function () {
+            if (ausgabe.hidden === false) return;
+            gewaehlt = w;
+            Array.prototype.forEach.call(wahl.children, function (k) { k.setAttribute("aria-pressed", k === b ? "true" : "false"); });
+            aktualisieren();
+          });
+          wahl.appendChild(b);
+        });
+        box.appendChild(el("p", { class: "schreib-wahl-titel", text: "Ich beschreibe:" }));
+        box.appendChild(wahl);
+      }
+      var feld = el("textarea", { id: id, rows: "10", class: "schreibfeld", "aria-label": "Deine Antwort zu Aufgabe " + (nr + 1) });
       var zaehler = el("p", { class: "legende", "aria-live": "polite" });
-      var knopf = el("button", { class: "knopf leise", type: "button", text: "Mit Musterlösung vergleichen", disabled: "" });
+      var knopf = el("button", { class: "knopf leise", type: "button", text: a.knopf || "Mit Musterlösung vergleichen", disabled: "" });
       var ausgabe = el("div", { class: "schreib-vergleich", hidden: "" });
       var min = a.minWoerter || 40;
       function woerter() { var t = feld.value.trim(); return t ? t.split(/\s+/).length : 0; }
       // verschiedene Wörter zählen, damit Wiederholungen nicht reichen
       function verschiedene() { var m = {}; feld.value.toLowerCase().split(/[^a-zäöüß0-9-]+/).forEach(function (x) { if (x.length > 2) m[x] = 1; }); return Object.keys(m).length; }
-      function bereit() { return woerter() >= min && verschiedene() >= Math.round(min * 0.55); }
+      function bereit() { return !!gewaehlt && woerter() >= min && verschiedene() >= Math.round(min * 0.55); }
       function aktualisieren() {
         var w = woerter();
         knopf.disabled = !bereit();
-        if (w < min) zaehler.textContent = w + " Wörter. Schreib mindestens " + min + " Wörter, dann kannst du mit der Musterlösung vergleichen.";
+        if (!gewaehlt) zaehler.textContent = "Wähle zuerst ein Jahrzehnt.";
+        else if (w < min) zaehler.textContent = w + " Wörter. Schreib mindestens " + min + " Wörter, dann kannst du mit der Musterlösung vergleichen.";
         else if (!bereit()) zaehler.textContent = w + " Wörter, aber viele davon wiederholen sich. Beschreibe das Jahrzehnt mit eigenen Sätzen.";
         else zaehler.textContent = w + " Wörter.";
       }
@@ -464,16 +483,39 @@
       knopf.addEventListener("click", function () {
         if (!bereit()) return;
         ausgabe.innerHTML = "";
-        ausgabe.appendChild(el("h4", { text: "Hast du an alles gedacht? Hake ab, was in deinem Text vorkommt." }));
         var ul = el("ul", { class: "checkliste" });
-        a.checkliste.forEach(function (c, i) {
-          var cid = id + "c" + i;
-          ul.appendChild(el("li", {}, [el("input", { type: "checkbox", id: cid }), el("label", { for: cid, text: c })]));
-        });
-        ausgabe.appendChild(ul);
+        if (gewaehlt.kriterien) {
+          feld.readOnly = true;
+          if (wahl) Array.prototype.forEach.call(wahl.children, function (k) { k.disabled = true; });
+          var max = gewaehlt.kriterien.reduce(function (s, k) { return s + k.punkte; }, 0);
+          var summe = el("p", { class: "rueckmeldung", "aria-live": "polite" });
+          ausgabe.appendChild(el("h4", { text: "Bewerte deinen Text selbst: Hake ab, was in deinem Text richtig vorkommt." }));
+          gewaehlt.kriterien.forEach(function (k, i) {
+            var cid = id + "c" + i;
+            var cb = el("input", { type: "checkbox", id: cid });
+            cb._p = k.punkte;
+            cb.addEventListener("change", rechnen);
+            ul.appendChild(el("li", {}, [cb, el("label", { for: cid }, [el("strong", { text: k.titel + " (" + k.punkte + (k.punkte === 1 ? " Punkt" : " Punkte") + "): " }), document.createTextNode(k.text)])]));
+          });
+          ausgabe.appendChild(ul); ausgabe.appendChild(summe);
+          function rechnen() {
+            var p = 0; Array.prototype.forEach.call(ul.querySelectorAll("input"), function (c) { if (c.checked) p += c._p; });
+            summe.textContent = "Deine Selbsteinschätzung: " + p + " von " + max + " Punkten.";
+            melde(container, p / max);
+          }
+          rechnen();
+        } else {
+          ausgabe.appendChild(el("h4", { text: "Hast du an alles gedacht? Hake ab, was in deinem Text vorkommt." }));
+          a.checkliste.forEach(function (c, i) {
+            var cid = id + "c" + i;
+            ul.appendChild(el("li", {}, [el("input", { type: "checkbox", id: cid }), el("label", { for: cid, text: c })]));
+          });
+          ausgabe.appendChild(ul);
+        }
         ausgabe.appendChild(el("h4", { text: "Musterlösung" }));
-        ausgabe.appendChild(el("p", { class: "muster", text: a.muster }));
+        ausgabe.appendChild(el("p", { class: "muster", text: gewaehlt.muster }));
         ausgabe.hidden = false;
+        knopf.disabled = true;
         ul.querySelector("input").focus();
       });
       box.appendChild(feld); box.appendChild(zaehler);

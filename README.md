@@ -25,6 +25,7 @@ Die Website: `index.html` (über GitHub Pages veröffentlicht). Keine Anmeldung,
 - **Üben zu jedem Jahrzehnt** (`uebungen/1950er.html` bis `uebungen/2010er.html`): ein Quiz mit 8 Single-Choice-Fragen, eine Aufgabe zum Nennen von Bands und Musiker*innen (die Eingaben werden mit den Namen aus dem Lerntext verglichen) und eine Schreibübung „Das Jahrzehnt beschreiben“ mit Checkliste und Mustertext. Rückmeldung und Lösungen gibt es erst, wenn eine Übung vollständig bearbeitet ist.
 - **Alle Jahrzehnte gemischt** (`uebungen/gemischt.html`): Aussagen und Namen dem richtigen Jahrzehnt zuordnen, zu jedem Jahrzehnt einen Namen nennen.
 - **Probearbeit** (`kursarbeit/probearbeit.html`, 30 Minuten, 30 Punkte, zwei A4-Seiten): Single Choice (12 P.), Bands und Musiker*innen nennen (8 P.), ein Jahrzehnt beschreiben (10 P., Wahl zwischen den 1950ern und den 1980ern). Lösung mit Erwartungshorizont: `kursarbeit/probearbeit-loesung.html`.
+- **Probearbeit online** (`kursarbeit/probearbeit-online.html`): dieselben Aufgaben am Gerät. Aufgabe 1 und 2 werden automatisch ausgewertet, Aufgabe 3 bewerten die Schüler*innen nach dem Erwartungshorizont selbst. Am Ende steht die Gesamtpunktzahl. Eine 30-Minuten-Uhr lässt sich starten. Nichts wird gespeichert oder übertragen.
 
 Übungen gibt es nur zu freigeschalteten Lerntexten. Inhalte: `werkzeug/uebungen_daten.py` und `werkzeug/probearbeit.py`, Logik: `assets/uebungen.js`.
 
