@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lösung der Probearbeit – Musik Klasse 9</title>
+  <meta name="description" content="Lösung und Erwartungshorizont der Probearbeit.">
+  <link rel="stylesheet" href="../assets/style.css"><style>
+.spalte.breit-druck { width: min(100% - 32px, 56rem); }
+.pa-blatt { --pa-rand: #2b2b2b; color: #1c1c1c; font-size: 1rem; }
+.pa-blatt h1 { font-size: 1.6rem; margin: 0.2rem 0 0.1rem; }
+.pa-kopf { border: 2px solid var(--pa-rand); border-radius: 10px; padding: 0.7rem 1rem; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "titel felder" "info punkte"; gap: 0.3rem 1.5rem; align-items: end; }
+.pa-kopf > div:first-child { grid-area: titel; }
+.pa-kopf .pa-felder { grid-area: felder; }
+.pa-kopf .info { grid-area: info; }
+.pa-kopf .pa-punkte { grid-area: punkte; }
+.pa-loes .pa-kopf { grid-template-areas: "titel punkte" "info punkte"; }
+.pa-kopf .unter { font-family: var(--schrift-hand); font-size: 1.3rem; color: var(--farbe); margin: 0; }
+.pa-kopf .info { margin: 0.2rem 0 0; font-size: 0.92rem; align-self: end; }
+.pa-felder { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.pa-felder span { display: inline-block; min-width: 10rem; border-bottom: 1px solid #555; }
+.pa-punkte { border-collapse: collapse; margin: 0; font-size: 0.85rem; width: auto !important; justify-self: end; }
+.pa-punkte th, .pa-punkte td { border: 1px solid #777; padding: 0.1rem 0.5rem; text-align: center; min-width: 2.4rem; }
+.pa-aufgabe { margin: 1.1rem 0 0; }
+.pa-aufgabe > h2 { display: flex; justify-content: space-between; font-size: 1.12rem; margin: 0 0 0.25rem; padding-bottom: 0.15rem; border-bottom: 2px solid var(--pa-rand); }
+.pa-aufgabe > h2 small { font-family: var(--schrift-text); font-weight: 700; font-size: 0.9rem; }
+.pa-aufgabe > p { margin: 0.2rem 0 0.5rem; font-size: 0.95rem; }
+.pa-sc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1.6rem; counter-reset: sc; }
+.pa-sc > li { counter-increment: sc; break-inside: avoid; font-size: 0.9rem; line-height: 1.3; }
+.pa-sc .fr { font-weight: 700; display: block; margin-bottom: 0.15rem; }
+.pa-sc .fr::before { content: counter(sc) ". "; }
+.pa-sc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.pa-sc li li::before { content: "☐ "; font-size: 1.05em; }
+.pa-sc li li.ok { font-weight: 700; }
+.pa-sc li li.ok::before { content: "☒ "; }
+.pa-nennen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem 1.2rem; }
+.pa-nennen .jz { font-weight: 700; font-size: 0.95rem; margin: 0 0 0.1rem; }
+.pa-linie { border-bottom: 1px solid #666; height: 1.9rem; }
+.pa-wahl { display: flex; gap: 2.5rem; font-weight: 700; font-size: 1.05rem; margin: 0.3rem 0 0.4rem; }
+.pa-hinweis { font-size: 0.9rem; margin: 0.2rem 0 0.4rem; padding: 0.45rem 0.7rem; border: 1px dashed #888; border-radius: 8px; }
+.pa-hinweis ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.pa-zeilen .pa-linie { height: 2.05rem; }
+.pa-loes { font-size: 0.92rem; }
+.pa-loes table { width: 100%; border-collapse: collapse; margin-top: 0.3rem; }
+.pa-loes th, .pa-loes td { border: 1px solid #888; padding: 0.3rem 0.45rem; vertical-align: top; text-align: left; }
+.pa-loes th { background: #f1ece2; }
+.pa-loes td.p { text-align: center; white-space: nowrap; width: 1.6rem; }
+.pa-loes td:first-child { width: 6.8rem; }
+.pa-druck { margin: 1rem 0 1.4rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.pa-seite2 { break-before: page; }
+@media print {
+  @page { size: A4; margin: 10mm 13mm; }
+  body { font-size: 10.5pt; }
+  .spalte.breit-druck { width: auto; margin: 0; }
+  main { padding: 0 !important; margin: 0 !important; }
+  .pa-sc { gap: 0.25rem 1.2rem; }
+  .pa-loes { font-size: 9pt; }
+  .pa-loes th, .pa-loes td { padding: 0.15rem 0.35rem; line-height: 1.3; }
+  .pa-kopf { padding: 0.5rem 0.9rem; }
+  .pa-sc > li { font-size: 9.4pt; line-height: 1.22; }
+  .pa-aufgabe { margin-top: 0.55rem; }
+  .pa-linie { height: 1.5rem; }
+  .pa-zeilen .pa-linie { height: 2.05rem; }
+  .pa-druck { display: none !important; }
+  .pa-loes th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style><meta name="robots" content="noindex">
+</head>
+<body>
+  <header class="kopf">
+    <div class="huelle">
+      <a class="marke" href="../index.html"><svg class="ill" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle class="s2 f-gelb" cx="20" cy="20" r="17"/><path class="d" d="M12 30 L 22 9 L 25 10 L 15 31 Z"/><circle class="s2 f-rosa-tief" cx="13" cy="29" r="6"/></svg>Musik Klasse 9</a>
+      <nav aria-label="Brotkrümel"><ol class="pfad"><li><a href="../index.html">Rockgeschichte</a></li><li><a href="probearbeit.html">Probearbeit</a></li><li aria-current="page">Lösung</li></ol></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+
+<div class="spalte breit-druck">
+  <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Lösung drucken</button><a class="knopf leise" href="probearbeit.html">Zurück zur Probearbeit</a></div>
+  <div class="pa-blatt pa-loes">
+<header class="pa-kopf">
+  <div><p class="unter">Musik Klasse 9 · Rockgeschichte</p><h1>Probearbeit: Lösung</h1></div>
+  
+  <p class="info"><b>30 Minuten</b> · keine Hilfsmittel · <b>30 Punkte</b></p>
+  <table class="pa-punkte"><tr><th>Aufgabe</th><th>1</th><th>2</th><th>3</th><th>Σ</th></tr><tr><td>max.</td><td>12</td><td>8</td><td>10</td><td>30</td></tr></table>
+</header>
+<section class="pa-aufgabe">
+  <h2>Aufgabe 1 <small>12 P.</small></h2>
+  <ol class="pa-sc"><li><span class="fr">In welchem Land entstand der Rock ’n’ Roll?</span><ul><li class=ok>in den USA</li><li>in England</li><li>in Deutschland</li><li>in Kanada</li></ul></li><li><span class="fr">Was ist der Backbeat?</span><ul><li class=ok>die Betonung der Zählzeiten 2 und 4</li><li>hüpfende Achtel: lang, kurz, lang, kurz</li><li>ein Schema aus 12 Takten</li><li>ein langes Schlagzeugsolo</li></ul></li><li><span class="fr">Aus welcher Stadt kamen die Beatles?</span><ul><li>London</li><li class=ok>Liverpool</li><li>Hamburg</li><li>Seattle</li></ul></li><li><span class="fr">Wofür stand die Hippie-Bewegung der 1960er?</span><ul><li>„Do it yourself“</li><li>Glitzer und Show</li><li class=ok>Frieden, Liebe und Freiheit („Flower Power“)</li><li>Wut auf die großen Rockstars</li></ul></li><li><span class="fr">Welche Stilrichtung der 1970er ist absichtlich kurz, schnell und einfach?</span><ul><li>Progressive Rock</li><li class=ok>Punk</li><li>Glam Rock</li><li>Psychedelic Rock</li></ul></li><li><span class="fr">Welche deutsche Band wurde mit Synthesizern und Drumcomputern zum Vorbild der elektronischen Musik?</span><ul><li>Scorpions</li><li>Die Ärzte</li><li>Rammstein</li><li class=ok>Kraftwerk</li></ul></li><li><span class="fr">Was veränderte der Musiksender MTV ab 1981?</span><ul><li>Songs beginnen schneller (wegen Streaming).</li><li class=ok>Aussehen und Musikvideo werden fast so wichtig wie der Song.</li><li>Bands spielen nur noch akustisch.</li><li>Im Radio läuft nur noch deutsche Musik.</li></ul></li><li><span class="fr">Welcher Stil der 1980er verbindet harte Gitarren mit eingängigen Refrains und toupierten Haaren?</span><ul><li>Grunge</li><li>Krautrock</li><li class=ok>Hair Metal</li><li>Emo</li></ul></li><li><span class="fr">Welche Band machte den Grunge weltweit bekannt?</span><ul><li class=ok>Nirvana</li><li>Oasis</li><li>Bon Jovi</li><li>Queen</li></ul></li><li><span class="fr">Was ermöglichte das MP3-Format ab 1995?</span><ul><li>Musik auf Kassette aufnehmen</li><li>Gitarren digital verzerren</li><li class=ok>Musikdateien klein genug für das Internet machen</li><li>Musikvideos im Fernsehen zeigen</li></ul></li><li><span class="fr">Was ist typisch für den Indie-Rock der 2000er (z. B. Franz Ferdinand)?</span><ul><li class=ok>tanzbarer Gitarrenrock mit geradem Rhythmus</li><li>Rap-Gesang und DJ-Effekte</li><li>sehr lange Stücke mit Orchester</li><li>leise Strophen, laute Refrains</li></ul></li><li><span class="fr">Wie hören die meisten Menschen in den 2010ern Musik?</span><ul><li>mit dem Walkman</li><li class=ok>über Streamingdienste</li><li>von Kassette</li><li>über die Jukebox</li></ul></li></ol>
+</section>
+<section class="pa-aufgabe pa-seite2">
+  <h2>Aufgabe 2 <small>8 P.</small></h2>
+  <p>Je richtig zugeordnetem Namen 1 Punkt. Kleine Schreibfehler werden nicht abgezogen, wenn der Name eindeutig erkennbar ist. Beispiele aus den Lerntexten (alle dort genannten Namen zählen):</p>
+  <table><tr><td><b>Die 1960er</b></td><td>The Beatles, The Rolling Stones, The Who, The Kinks, Bob Dylan, The Beach Boys, Jimi Hendrix, Janis Joplin, Jefferson Airplane (Grace Slick), The Doors u. a.</td></tr><tr><td><b>Die 1970er</b></td><td>Led Zeppelin, Deep Purple, AC/DC, Black Sabbath, Pink Floyd, Genesis, Queen, David Bowie, Suzi Quatro, Heart u. a.</td></tr><tr><td><b>Die 1990er</b></td><td>Nirvana, Pearl Jam, Soundgarden, R.E.M., Radiohead, Red Hot Chili Peppers, Oasis, Blur, Rage Against the Machine, Korn u. a.</td></tr><tr><td><b>Die 2010er</b></td><td>Imagine Dragons, Twenty One Pilots, Coldplay, Arctic Monkeys, Tame Impala, The Black Keys, Royal Blood, Greta Van Fleet, Ghost, Paramore u. a.</td></tr></table>
+</section>
+<section class="pa-aufgabe">
+  <h2>Aufgabe 3: Erwartungshorizont <small>10 P.</small></h2>
+  <table><tr><th>Kriterium</th><th>P.</th><th>Die 1950er</th><th>Die 1980er</th></tr><tr><td><b>Zeit, Ort und Hintergrund</b></td><td class="p">2</td><td>Mitte der 1950er in den USA; nach dem Krieg Wohlstand, Jugendliche haben Taschengeld und Freizeit; eigene Jugendkultur (Mode, Tanz), Erwachsene empört; Rassentrennung, Musik von Schwarzen und Weißen kommt zusammen</td><td>MTV ab 1981: Musikvideo und Aussehen werden wichtig; Rock wird bunt und elektronisch; Benefizkonzert Live Aid 1985</td></tr><tr><td><b>Stilrichtung(en)</b></td><td class="p">2</td><td>Rock ’n’ Roll; entstanden aus Rhythm and Blues, Country und Gospel</td><td>mindestens zwei von: New Wave, Neue Deutsche Welle, Heavy/Thrash Metal, Hair Metal, Stadionrock</td></tr><tr><td><b>Musikalische Merkmale</b></td><td class="p">2</td><td>mindestens zwei von: 12-taktiges Bluesschema, Backbeat auf 2 und 4, Shuffle, Besetzung E-Gitarre/Bass/Schlagzeug/Gesang (Klavier, Saxofon), kurze schnelle Songs, Themen aus dem Leben der Jugendlichen</td><td>mindestens zwei von: Synthesizer und Drumcomputer, glatter halliger Klang (Gated Reverb), Power-Balladen, schnelle virtuose Soli, deutsche Texte in der NDW</td></tr><tr><td><b>Bands oder Musiker*innen</b></td><td class="p">1</td><td>z. B. Elvis Presley, Chuck Berry, Little Richard, Bill Haley, Buddy Holly, Wanda Jackson, Sister Rosetta Tharpe, Peter Kraus</td><td>z. B. The Police, Blondie, Metallica, Bon Jovi, U2, Bruce Springsteen, Nena, Herbert Grönemeyer, Joan Jett</td></tr><tr><td><b>Technische Entwicklungen</b></td><td class="p">2</td><td>mindestens zwei von: Single, E-Gitarre mit Massivkorpus, E-Bass, Jukebox, Transistorradio, Fernsehen</td><td>mindestens zwei von: MTV/Musikvideo, CD, Drumcomputer und Sampler, MIDI, digitaler Synthesizer, Walkman als Massenprodukt</td></tr><tr><td><b>Darstellung</b></td><td class="p">1</td><td>zusammenhängender Text in ganzen Sätzen, Fachbegriffe richtig verwendet</td><td>zusammenhängender Text in ganzen Sätzen, Fachbegriffe richtig verwendet</td></tr></table>
+</section>
+</div>
+</div>
+  </main>
+  <footer class="fuss">
+    <div class="huelle">
+      <p>Musik Klasse 9: Die Entwicklung der Rockmusik. Keine Anmeldung, keine Datenübertragung. Alle Zeichnungen und Klänge entstehen direkt auf dieser Seite.</p>
+    </div>
+  </footer>
+</body>
+</html>

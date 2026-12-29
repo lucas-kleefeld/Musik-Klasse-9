@@ -20,6 +20,14 @@ Lerntexte zur Entwicklung der Rockmusik von den 1950ern bis zu den 2010ern. Jede
 
 Die Website: `index.html` (über GitHub Pages veröffentlicht). Keine Anmeldung, keine Datenübertragung, keine Inhalte von fremden Servern. Alle Zeichnungen sind selbst erstellt.
 
+## Übungen und Probearbeit
+
+- **Üben zu jedem Jahrzehnt** (`uebungen/1950er.html` bis `uebungen/2010er.html`): ein Quiz mit 8 Single-Choice-Fragen, eine Aufgabe zum Nennen von Bands und Musiker*innen (die Eingaben werden mit den Namen aus dem Lerntext verglichen) und eine Schreibübung „Das Jahrzehnt beschreiben“ mit Checkliste und Mustertext. Rückmeldung und Lösungen gibt es erst, wenn eine Übung vollständig bearbeitet ist.
+- **Alle Jahrzehnte gemischt** (`uebungen/gemischt.html`): Aussagen und Namen dem richtigen Jahrzehnt zuordnen, zu jedem Jahrzehnt einen Namen nennen.
+- **Probearbeit** (`kursarbeit/probearbeit.html`, 30 Minuten, 30 Punkte, zwei A4-Seiten): Single Choice (12 P.), Bands und Musiker*innen nennen (8 P.), ein Jahrzehnt beschreiben (10 P., Wahl zwischen den 1950ern und den 1980ern). Lösung mit Erwartungshorizont: `kursarbeit/probearbeit-loesung.html`.
+
+Übungen gibt es nur zu freigeschalteten Lerntexten. Inhalte: `werkzeug/uebungen_daten.py` und `werkzeug/probearbeit.py`, Logik: `assets/uebungen.js`.
+
 ## Lerntexte freischalten (für Lehrkräfte)
 
 In [`freigabe.json`](freigabe.json) steht für jeden Lerntext `true` (sichtbar) oder `false` (gesperrt). Datei auf GitHub öffnen, auf den Stift klicken, Wert ändern, „Commit changes“ klicken. Nach etwa zwei Minuten ist die Website aktualisiert.

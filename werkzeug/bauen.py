@@ -2,6 +2,8 @@
 import html, json, os, re, shutil
 import zeichnungen as Z
 from texte import LERNTEXTE, BEATS
+import uebungen_daten as UD
+import probearbeit as PA
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Musik Klasse 9"
@@ -12,7 +14,7 @@ with open(os.path.join(REPO, "freigabe.json"), encoding="utf-8") as f:
 FREI = {int(k.split()[-1]) for k, v in _frei.items() if k.startswith("Lerntext") and v is True}
 
 
-def seite(pfad, titel, inhalt, reihe=None, krumen=None, beschreibung="", skripte=()):
+def seite(pfad, titel, inhalt, reihe=None, krumen=None, beschreibung="", skripte=(), stil="", noindex=False):
     tiefe = pfad.count("/")
     wurzel = "../" * tiefe if tiefe else "./"
     pfad_html = ""
@@ -28,7 +30,7 @@ def seite(pfad, titel, inhalt, reihe=None, krumen=None, beschreibung="", skripte
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(titel)} – {SITE}</title>
   <meta name="description" content="{html.escape(beschreibung)}">
-  <link rel="stylesheet" href="{wurzel}assets/style.css">{skript_html}
+  <link rel="stylesheet" href="{wurzel}assets/style.css">{skript_html}{('<style>' + stil + '</style>') if stil else ''}{'<meta name="robots" content="noindex">' if noindex else ''}
 </head>
 <body{body}>
   <header class="kopf">
@@ -95,10 +97,72 @@ for idx, (nr, lt) in enumerate(freie):
   <p class="kapitel-nr">Lerntext {nr} · {THEMA}</p>
   <h1>{html.escape(lt["titel"])}</h1>
 {einsetzen(lt["inhalt"])}
+  <p class="knopfreihe"><a class="knopf" href="../uebungen/{lt["jahrzehnt"]}er.html">Jetzt üben: Quiz und Aufgaben zu den {lt["jahrzehnt"]}ern</a></p>
   <nav class="weiter" aria-label="Navigation">{links[0]}{links[1]}</nav>
 </article>"""
     seite(f"lerntexte/{lt['slug']}.html", lt["titel"], inhalt, reihe=nr,
           krumen=[(THEMA, "../index.html"), (lt["titel"].split(":")[0], None)], beschreibung=lt["kurz"], skripte=["assets/rock.js"])
+
+# ====================================================================== Übungen
+def uebung(typ, daten):
+    j = json.dumps(daten, ensure_ascii=False).replace("</", "<\\/")
+    return f'<div class="uebung" data-typ="{typ}"><script type="application/json">{j}</script></div>'
+
+
+def block(nr, titel, hinweis, inhalt):
+    return f'<section class="uebung-block"><h2>{nr} {html.escape(titel)}</h2><p class="hinweis">{hinweis}</p>{inhalt}</section>'
+
+
+shutil.rmtree(os.path.join(REPO, "uebungen"), ignore_errors=True)
+for idx, (nr, lt) in enumerate(freie):
+    jz = lt["jahrzehnt"]; d = UD.JAHRZEHNTE[int(jz)]; name = f"{jz}er"
+    vor = freie[idx - 1][1] if idx > 0 else None
+    nach = freie[idx + 1][1] if idx < len(freie) - 1 else None
+    links = [f'<a href="{vor["jahrzehnt"]}er.html">Zurück: Üben zu den {vor["jahrzehnt"]}ern</a>' if vor else '<a href="../index.html#ueben">Zur Übersicht</a>',
+             f'<a href="{nach["jahrzehnt"]}er.html">Weiter: Üben zu den {nach["jahrzehnt"]}ern</a>' if nach else '<a href="gemischt.html">Weiter: alle Jahrzehnte gemischt</a>']
+    inhalt = f"""
+<article class="spalte">
+  <p class="kapitel-nr">Üben · Lerntext {nr}</p>
+  <h1>Üben: Die {name}</h1>
+  <p class="einleitung">Teste dein Wissen zu den {name}. Lies vorher den <a href="../lerntexte/{lt["slug"]}.html">Lerntext zu den {name}</a>. Die Lösungen siehst du, wenn du eine Übung vollständig bearbeitet hast.</p>
+  {block(1, "Quiz", "Wähle bei jeder Frage eine Antwort. Du kannst sie noch ändern. Wenn alle Fragen beantwortet sind, tippe auf „Prüfen“.", uebung("quiz", {"fragen": d["quiz"]}))}
+  {block(2, "Bands und Musiker*innen nennen", "So kommt es auch in der Kursarbeit vor. Achte auf die richtige Schreibweise.", uebung("nennen", {"zeilen": [{"frage": f"Nenne zwei Bands oder Musiker*innen der {name}.", "anzahl": 2, "namen": d["namen"]}]}))}
+  {block(3, "Das Jahrzehnt beschreiben", "Schreibe einen kurzen Text in ganzen Sätzen. Danach kannst du ihn mit einer Checkliste und einem Mustertext vergleichen.", uebung("schreiben", {"aufgaben": [{"frage": f"Beschreibe die {name} in einem zusammenhängenden Text (etwa 8 bis 10 Sätze).", "hinweis": "Denk an: Zeit und Hintergrund, Stilrichtung(en), musikalische Merkmale, Bands und Musiker*innen, technische Entwicklungen.", "checkliste": UD.CHECKLISTE, "muster": d["muster"], "minWoerter": 60}]}))}
+  <nav class="weiter" aria-label="Navigation">{links[0]}{links[1]}</nav>
+</article>"""
+    seite(f"uebungen/{name}.html", f"Üben: Die {name}", inhalt, reihe=nr,
+          krumen=[(THEMA, "../index.html"), (f"Üben: {name}", None)], beschreibung=f"Quiz und Aufgaben zu den {name}.", skripte=["assets/uebungen.js"])
+
+frei_kat = [f"{lt['jahrzehnt']}er" for _, lt in freie]
+if len(frei_kat) >= 2:
+    wj = [e for e in UD.WELCHES_JAHRZEHNT if e["kategorie"] in frei_kat]
+    ww = [e for e in UD.WER_WOHIN if e["kategorie"] in frei_kat]
+    zeilen = [{"frage": f"Die {k}", "anzahl": 1, "namen": UD.JAHRZEHNTE[int(k[:4])]["namen"]} for k in frei_kat]
+    inhalt = f"""
+<article class="spalte">
+  <p class="kapitel-nr">Üben · alle Jahrzehnte</p>
+  <h1>Alle Jahrzehnte gemischt</h1>
+  <p class="einleitung">Hier übst du, die Jahrzehnte auseinanderzuhalten. Das ist eine gute Vorbereitung auf die Kursarbeit.</p>
+  {block(1, "Welches Jahrzehnt?", "Ordne jede Aussage dem passenden Jahrzehnt zu.", uebung("sortieren", {"kategorien": frei_kat, "eintraege": wj}))}
+  {block(2, "Wer gehört wohin?", "Ordne jede Band und jede*n Musiker*in dem Jahrzehnt zu, in dem sie bekannt wurden.", uebung("sortieren", {"kategorien": frei_kat, "eintraege": ww}))}
+  {block(3, "Zu jedem Jahrzehnt einen Namen", "Nenne zu jedem Jahrzehnt eine Band oder eine*n Musiker*in.", uebung("nennen", {"zeilen": zeilen}))}
+  <nav class="weiter" aria-label="Navigation"><a href="../index.html#ueben">Zur Übersicht</a><a href="../kursarbeit/probearbeit.html">Weiter: Probearbeit</a></nav>
+</article>"""
+    seite("uebungen/gemischt.html", "Alle Jahrzehnte gemischt", inhalt,
+          krumen=[(THEMA, "../index.html"), ("Üben: gemischt", None)], beschreibung="Gemischte Übungen zu allen Jahrzehnten der Rockgeschichte.", skripte=["assets/uebungen.js"])
+
+# ====================================================================== Probearbeit
+shutil.rmtree(os.path.join(REPO, "kursarbeit"), ignore_errors=True)
+seite("kursarbeit/probearbeit.html", "Probearbeit Rockgeschichte", f"""
+<div class="spalte breit-druck">
+  <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Probearbeit drucken</button><a class="knopf leise" href="probearbeit-loesung.html">Lösung (erst nach dem Bearbeiten ansehen)</a></div>
+  {PA.aufgaben()}
+</div>""", krumen=[(THEMA, "../index.html"), ("Probearbeit", None)], beschreibung="Probearbeit zur Rockgeschichte zum Ausdrucken (30 Minuten).", stil=PA.CSS)
+seite("kursarbeit/probearbeit-loesung.html", "Lösung der Probearbeit", f"""
+<div class="spalte breit-druck">
+  <div class="pa-druck"><button class="knopf" type="button" onclick="window.print()">Lösung drucken</button><a class="knopf leise" href="probearbeit.html">Zurück zur Probearbeit</a></div>
+  {PA.loesung()}
+</div>""", krumen=[(THEMA, "../index.html"), ("Probearbeit", "probearbeit.html"), ("Lösung", None)], beschreibung="Lösung und Erwartungshorizont der Probearbeit.", stil=PA.CSS, noindex=True)
 
 # ======================================================================
 karten = []
@@ -112,6 +176,11 @@ for i, lt in enumerate(LERNTEXTE):
     else:
         karten.append(f'<li class="reihe-{nr}"><div class="kap-karte gesperrt">{kopf}'
                       f'<span class="titel">{html.escape(lt["titel"])}</span><span class="info">Noch nicht freigeschaltet.</span></div></li>')
+
+ueben_karten = "".join(f'<li class="reihe-{nr}"><a href="uebungen/{lt["jahrzehnt"]}er.html"><span class="titel">Üben: Die {lt["jahrzehnt"]}er</span><span class="info">Quiz · Namen nennen · Jahrzehnt beschreiben</span></a></li>' for nr, lt in freie)
+if len(freie) >= 2:
+    ueben_karten += '<li style="--farbe: var(--eosin)"><a href="uebungen/gemischt.html"><span class="titel">Alle Jahrzehnte gemischt</span><span class="info">Welches Jahrzehnt? · Wer gehört wohin?</span></a></li>'
+ueben_karten += '<li style="--farbe: var(--tinte)"><a href="kursarbeit/probearbeit.html"><span class="titel">Probearbeit</span><span class="info">Zum Ausdrucken · 30 Minuten · mit Lösung</span></a></li>'
 
 seite("index.html", THEMA, f"""
 <section class="buehne">
@@ -129,6 +198,11 @@ seite("index.html", THEMA, f"""
     <h2 id="lerntexte">Sieben Jahrzehnte Rock</h2>
     <p class="hinweis">Jeder Lerntext stellt ein Jahrzehnt vor: die wichtigsten Stilrichtungen und ihre Merkmale, bekannte Musiker*innen und Bands, technische Entwicklungen und Hörtipps. Zu jedem Jahrzehnt kannst du dir einen typischen Schlagzeug-Rhythmus anhören.</p>
     <ul class="kap-liste">{''.join(karten)}</ul>
+  </section>
+  <section class="bereich" aria-labelledby="ueben">
+    <h2 id="ueben">Üben und Probearbeit</h2>
+    <p class="hinweis">Zu jedem Jahrzehnt gibt es ein Quiz, eine Aufgabe zum Nennen von Bands und Musiker*innen und eine Schreibübung. Zum Schluss kannst du alle Jahrzehnte gemischt üben und eine Probearbeit schreiben.</p>
+    <ul class="ueben-liste">{ueben_karten}</ul>
   </section>
   <section class="bereich" aria-labelledby="ueberblick">
     <h2 id="ueberblick">Überblick: der Stammbaum der Rockmusik</h2>

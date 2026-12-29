@@ -627,3 +627,24 @@ main.stufe-gesperrt { display: none; }
 .beat-steuer label { display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem; }
 .beat-steuer input[type=range] { width: 9rem; accent-color: var(--farbe); }
 @media (max-width: 30rem) { .beat-raster { grid-template-columns: 3.9rem repeat(var(--schritte, 16), minmax(0, 1fr)); gap: 2px; } .beat-raster .name { font-size: 0.75rem; } .beat-raster .zelle { height: 1.3rem; border-radius: 3px; } }
+
+/* ==== Übungen: Auswahl vor dem Prüfen, Namen nennen ==== */
+.option[aria-pressed="true"] { border-color: var(--farbe); background: var(--farbe-hell); box-shadow: inset 0 0 0 1px var(--farbe); }
+.option.ist-richtig[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--richtig); }
+.option.ist-falsch[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--falsch); }
+.nennen-felder { display: grid; gap: 0.6rem; }
+@media (min-width: 40rem) { .nennen-felder { grid-template-columns: 1fr 1fr; } }
+.nennen-feld { display: grid; gap: 0.2rem; }
+.nennen-feld input { font: inherit; font-size: 1rem; padding: 0.55rem 0.7rem; border: 2px solid var(--linie); border-radius: var(--radius-klein); background: var(--flaeche); color: var(--tinte); }
+.nennen-feld input:focus { outline: 3px solid color-mix(in srgb, var(--farbe) 35%, transparent); border-color: var(--farbe); }
+.nennen-feld input.ist-richtig { border-color: var(--richtig); background: var(--richtig-hell); }
+.nennen-feld input.ist-falsch { border-color: var(--falsch); background: var(--falsch-hell); }
+.nennen-info { font-size: 0.9rem; color: var(--tinte-weich); min-height: 1.2em; }
+.ueben-liste { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.ueben-liste a { display: block; height: 100%; text-decoration: none; color: var(--tinte); background: var(--flaeche); border: 2px solid var(--linie); border-left: 8px solid var(--farbe); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
+.ueben-liste a:hover { border-color: var(--farbe); }
+.ueben-liste .titel { display: block; font-family: var(--schrift-titel); font-weight: 800; font-size: 1.15rem; }
+.ueben-liste .info { display: block; font-size: 0.93rem; color: var(--tinte-weich); margin-top: 0.2rem; }
+.uebung-block { margin: 2.5rem 0; }
+.uebung-block > h2 { margin-bottom: 0.3rem; }
+.uebung-block > .hinweis { margin-top: 0; }
